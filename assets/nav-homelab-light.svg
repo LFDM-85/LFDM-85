@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="44" viewBox="0 0 138 44" role="img">
+<title>Homelab</title>
+<defs><linearGradient id="acc" x1="0" x2="1"><stop stop-color="#0F9F8C"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+<rect x="1" y="1" width="136" height="42" rx="21.0" fill="#FFFFFF" stroke="#D5DEE9" stroke-width="1"/>
+<g transform="translate(18.0 13.0) scale(0.750)" fill="none" stroke="#0F9F8C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4zM4 14h16v6H4z"/><path d="M7.5 7h1M7.5 17h1M12 7h5M12 17h5"/></g>
+<text x="46" y="27.5" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#0F172A">Homelab</text>
+
+</svg>

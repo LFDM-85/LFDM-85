@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="44" viewBox="0 0 162 44" role="img">
+<title>Public work</title>
+<defs><linearGradient id="acc" x1="0" x2="1"><stop stop-color="#5EEAD4"/><stop offset="1" stop-color="#A5B4FC"/></linearGradient></defs>
+<rect x="1" y="1" width="160" height="42" rx="21.0" fill="#0E1726" stroke="#2A3C55" stroke-width="1"/>
+<g transform="translate(18.0 13.0) scale(0.750)" fill="none" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></g>
+<text x="46" y="27.5" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#F1F5FB">Public work</text>
+
+</svg>

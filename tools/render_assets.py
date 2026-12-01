@@ -223,42 +223,6 @@ def hero(p):
     return frame(p, W, H, "Luís Melo — Infrastructure that runs itself. AI agents that answer to humans.", body, css)
 
 
-def stack(p):
-    layers = [
-        ("HUMAN", "Owns priorities and approves risky actions", "approval gates · autonomy levels set by the owner", p["warm"]),
-        ("AIOPSBOARD", "Source of truth for work", "cards · WIP limits · policies · audit trail — Go, SQLite, MCP", p["accent"]),
-        ("HARMONY · HERDR", "Coordination of many AI engines", "routing · quotas · write locks · read-only sandboxes — Python, systemd", p["accent2"]),
-        ("ENGINES", "Claude · Codex · Gemini · Grok · local models", "planner · builder · tester · blind reviewers · security", p["ink2"]),
-        ("INFRASTRUCTURE", "Where it all runs, observed", "Proxmox · Linux · Docker · Prometheus · Grafana · Loki", p["mute"]),
-    ]
-    x0, y0, w, h, gap = 230, 74, 790, 62, 14
-    out = []
-    for i, (tag, title, sub, col) in enumerate(layers):
-        y = y0 + i * (h + gap)
-        out.append(
-            f'<rect x="{x0}" y="{y}" width="{w}" height="{h}" rx="12" fill="{p["panel"]}" stroke="{p["panel_border"]}"/>'
-            f'<rect x="{x0}" y="{y}" width="6" height="{h}" rx="3" fill="{col}"/>'
-            f'<text class="sans" x="{x0+28}" y="{y+26}" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="{col}">{tag}</text>'
-            f'<text class="sans" x="{x0+28}" y="{y+47}" font-size="16" font-weight="600" fill="{p["ink"]}">{esc(title)}</text>'
-            f'<text class="sans" x="{x0+w-24}" y="{y+38}" font-size="13" text-anchor="end" fill="{p["mute"]}">{esc(sub)}</text>'
-        )
-    bottom = y0 + 5 * (h + gap) - gap
-    arrows = f"""
-<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="{p['accent']}"/></marker>
-<marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="{p['warm']}"/></marker></defs>
-<path class="flow" d="M180 {y0+10}V{bottom-10}" stroke="{p['accent']}" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ah)"/>
-<text class="sans" x="160" y="{(y0+bottom)//2}" font-size="12" font-weight="700" letter-spacing="1.6" fill="{p['accent']}" text-anchor="middle" transform="rotate(-90 160 {(y0+bottom)//2})">WORK FLOWS DOWN</text>
-<path class="flow2" d="M1070 {bottom-10}V{y0+10}" stroke="{p['warm']}" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ah2)"/>
-<text class="sans" x="1090" y="{(y0+bottom)//2}" font-size="12" font-weight="700" letter-spacing="1.6" fill="{p['warm']}" text-anchor="middle" transform="rotate(90 1090 {(y0+bottom)//2})">EVIDENCE FLOWS UP</text>
-"""
-    css = """
-.flow{animation:dash 1.4s linear infinite}.flow2{animation:dash 1.4s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-24}}
-"""
-    head = f'<text class="sans" x="56" y="46" font-size="13" font-weight="700" letter-spacing="2.4" fill="{p["accent"]}">HOW MY AI TOOLING FITS TOGETHER</text>'
-    return frame(p, 1200, bottom + 40, "Layered architecture: human, AIOpsBoard, Harmony and Herdr, AI engines, infrastructure.", head + arrows + "".join(out), css)
-
-
 def footer(p):
     body = f"""
 <text class="sans" x="600" y="54" font-size="20" font-weight="600" text-anchor="middle" fill="{p['ink']}">Secure <tspan fill="{p['accent']}">·</tspan> Automate <tspan fill="{p['accent']}">·</tspan> Observe <tspan fill="{p['accent']}">·</tspan> Verify</text>
@@ -270,8 +234,10 @@ def footer(p):
 def main():
     OUT.mkdir(exist_ok=True)
     for mode, p in PALETTES.items():
-        for name, fn in (("hero", hero), ("ai-stack", stack), ("footer", footer)):
+        for name, fn in (("hero", hero), ("footer", footer)):
             (OUT / f"{name}-{mode}.svg").write_text(fn(p), encoding="utf-8")
+    from render_sections import write_all
+    write_all()
     print("wrote", sorted(f.name for f in OUT.glob("*-*.svg")))
 
 

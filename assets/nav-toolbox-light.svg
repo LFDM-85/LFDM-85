@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="134" height="44" viewBox="0 0 134 44" role="img">
+<title>Toolbox</title>
+<defs><linearGradient id="acc" x1="0" x2="1"><stop stop-color="#0F9F8C"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+<rect x="1" y="1" width="132" height="42" rx="21.0" fill="#FFFFFF" stroke="#D5DEE9" stroke-width="1"/>
+<g transform="translate(18.0 13.0) scale(0.750)" fill="none" stroke="#0F9F8C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z"/><path d="M12 12l8.5-4.8M12 12v9.5M12 12L3.5 7.2"/></g>
+<text x="46" y="27.5" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#0F172A">Toolbox</text>
+
+</svg>
