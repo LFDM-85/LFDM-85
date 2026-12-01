@@ -40,16 +40,16 @@
 
 </style>
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B1220"/><stop offset="1" stop-color="#111C2E"/></linearGradient>
-<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#7AA2C8" stroke-opacity=".07"/></pattern>
+<linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop stop-color="#0B1220"/><stop offset="1" stop-color="#111C2E"/></linearGradient>
+<pattern id="grid" x="0" y="-10" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#7AA2C8" stroke-opacity=".07"/></pattern>
 <linearGradient id="acc" x1="0" x2="1"><stop stop-color="#5EEAD4"/><stop offset="1" stop-color="#A5B4FC"/></linearGradient>
 </defs>
-<rect width="1200" height="470" rx="18" fill="url(#bg)"/>
-<rect width="1200" height="470" rx="18" fill="url(#grid)"/>
-<rect x=".5" y=".5" width="1199" height="469" rx="17.5" fill="none" stroke="#24344A"/>
+<path d="M0 470V18A18 18 0 0 1 18 0H1182A18 18 0 0 1 1200 18V470Z" fill="url(#bg)"/>
+<path d="M0 470V18A18 18 0 0 1 18 0H1182A18 18 0 0 1 1200 18V470Z" fill="url(#grid)"/>
+<path d="M.5 470V18A17.5 17.5 0 0 1 18 .5H1182A17.5 17.5 0 0 1 1199.5 18V470" fill="none" stroke="#24344A"/>
 
 <defs>
-<clipPath id="fclip"><rect width="1200" height="470" rx="18"/></clipPath>
+<clipPath id="fclip"><rect width="1200" height="470"/></clipPath>
 <clipPath id="tclip"><rect x="662" y="74" width="496" height="308"/></clipPath>
 <radialGradient id="glowA"><stop stop-color="#5EEAD4" stop-opacity=".20"/><stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/></radialGradient>
 <radialGradient id="glowB"><stop stop-color="#A5B4FC" stop-opacity=".20"/><stop offset="1" stop-color="#A5B4FC" stop-opacity="0"/></radialGradient>
@@ -58,9 +58,11 @@
 <animateTransform attributeName="gradientTransform" type="translate" values="-600 0;600 0;600 0" keyTimes="0;.45;1" dur="6s" repeatCount="indefinite"/>
 </linearGradient>
 <linearGradient id="tfadeG"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="hgf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="470"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="hgm"><rect width="1200" height="470" fill="url(#hgf)"/></mask>
 <mask id="tmask"><rect y="410" width="1200" height="60" fill="url(#tfadeG)"/></mask>
 </defs>
-<g clip-path="url(#fclip)">
+<g clip-path="url(#fclip)" mask="url(#hgm)">
 <circle class="gl1" cx="250" cy="90" r="340" fill="url(#glowA)"/>
 <circle class="gl2" cx="1000" cy="430" r="380" fill="url(#glowB)"/>
 </g>

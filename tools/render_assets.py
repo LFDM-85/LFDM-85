@@ -30,7 +30,26 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def frame(p, w, h, title, body, extra_css=""):
+def frame(p, w, h, title, body, extra_css="", shape="full", ox=0, edges="lr", gy=0):
+    """Frame. shape: full | top | bottom | mid. Slices of one continuous canvas share a
+    horizontal background gradient and the grid, shifted by ox (x) and gy (y)."""
+    r, b = 18, p["border"]
+    if shape == "full":
+        fill = [f'<rect width="{w}" height="{h}" rx="{r}" fill="url(#{k})"/>' for k in ("bg", "grid")]
+        outline = f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="17.5" fill="none" stroke="{b}"/>'
+    else:
+        q = r - .5
+        if shape == "top":
+            d = f"M0 {h}V{r}A{r} {r} 0 0 1 {r} 0H{w-r}A{r} {r} 0 0 1 {w} {r}V{h}Z"
+            outline = f'<path d="M.5 {h}V{r}A{q} {q} 0 0 1 {r} .5H{w-r}A{q} {q} 0 0 1 {w-.5} {r}V{h}" fill="none" stroke="{b}"/>'
+        elif shape == "bottom":
+            d = f"M0 0V{h-r}A{r} {r} 0 0 0 {r} {h}H{w-r}A{r} {r} 0 0 0 {w} {h-r}V0Z"
+            outline = f'<path d="M.5 0V{h-r}A{q} {q} 0 0 0 {r} {h-.5}H{w-r}A{q} {q} 0 0 0 {w-.5} {h-r}V0" fill="none" stroke="{b}"/>'
+        else:
+            d = f"M0 0H{w}V{h}H0Z"
+            outline = (f'<path d="M.5 0V{h}" stroke="{b}"/>' if "l" in edges else "") + \
+                      (f'<path d="M{w-.5} 0V{h}" stroke="{b}"/>' if "r" in edges else "")
+        fill = [f'<path d="{d}" fill="url(#{k})"/>' for k in ("bg", "grid")]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">
 <title>{esc(title)}</title>
 <style>
@@ -39,17 +58,16 @@ def frame(p, w, h, title, body, extra_css=""):
 {extra_css}
 </style>
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{p['bg0']}"/><stop offset="1" stop-color="{p['bg1']}"/></linearGradient>
-<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="{p['grid']}" stroke-opacity="{p['grid_op']}"/></pattern>
+<linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="{-ox}" y1="0" x2="{1200-ox}" y2="0"><stop stop-color="{p['bg0']}"/><stop offset="1" stop-color="{p['bg1']}"/></linearGradient>
+<pattern id="grid" x="{-ox}" y="{gy}" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="{p['grid']}" stroke-opacity="{p['grid_op']}"/></pattern>
 <linearGradient id="acc" x1="0" x2="1"><stop stop-color="{p['accent']}"/><stop offset="1" stop-color="{p['accent2']}"/></linearGradient>
 </defs>
-<rect width="{w}" height="{h}" rx="18" fill="url(#bg)"/>
-<rect width="{w}" height="{h}" rx="18" fill="url(#grid)"/>
-<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="17.5" fill="none" stroke="{p['border']}"/>
+{fill[0]}
+{fill[1]}
+{outline}
 {body}
 </svg>
 """
-
 
 HERO_SCRIPT = [
     ("cmd", "whoami"),
@@ -184,7 +202,7 @@ def hero(p):
 """
     body = f"""
 <defs>
-<clipPath id="fclip"><rect width="{W}" height="{H}" rx="18"/></clipPath>
+<clipPath id="fclip"><rect width="{W}" height="{H}"/></clipPath>
 <clipPath id="tclip"><rect x="662" y="74" width="496" height="308"/></clipPath>
 <radialGradient id="glowA"><stop stop-color="{p['accent']}" stop-opacity="{p['glow']}"/><stop offset="1" stop-color="{p['accent']}" stop-opacity="0"/></radialGradient>
 <radialGradient id="glowB"><stop stop-color="{p['accent2']}" stop-opacity="{p['glow']}"/><stop offset="1" stop-color="{p['accent2']}" stop-opacity="0"/></radialGradient>
@@ -193,9 +211,11 @@ def hero(p):
 <animateTransform attributeName="gradientTransform" type="translate" values="-600 0;600 0;600 0" keyTimes="0;.45;1" dur="6s" repeatCount="indefinite"/>
 </linearGradient>
 <linearGradient id="tfadeG"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="hgf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="{H}"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="hgm"><rect width="{W}" height="{H}" fill="url(#hgf)"/></mask>
 <mask id="tmask"><rect y="410" width="{W}" height="60" fill="url(#tfadeG)"/></mask>
 </defs>
-<g clip-path="url(#fclip)">
+<g clip-path="url(#fclip)" mask="url(#hgm)">
 <circle class="gl1" cx="250" cy="90" r="340" fill="url(#glowA)"/>
 <circle class="gl2" cx="1000" cy="430" r="380" fill="url(#glowB)"/>
 </g>
@@ -220,7 +240,7 @@ def hero(p):
 <path d="M24 410H1176" stroke="{p['border']}"/>
 {ticker}
 """
-    return frame(p, W, H, "Luís Melo — Infrastructure that runs itself. AI agents that answer to humans.", body, css)
+    return frame(p, W, H, "Luís Melo — Infrastructure that runs itself. AI agents that answer to humans.", body, css, shape="top", gy=-10)
 
 
 def footer(p):
@@ -228,7 +248,7 @@ def footer(p):
 <text class="sans" x="600" y="54" font-size="20" font-weight="600" text-anchor="middle" fill="{p['ink']}">Secure <tspan fill="{p['accent']}">·</tspan> Automate <tspan fill="{p['accent']}">·</tspan> Observe <tspan fill="{p['accent']}">·</tspan> Verify</text>
 <rect x="568" y="72" width="64" height="3" rx="1.5" fill="url(#acc)"/>
 """
-    return frame(p, 1200, 100, "Secure. Automate. Observe. Verify.", body)
+    return frame(p, 1200, 100, "Secure. Automate. Observe. Verify.", body, shape="bottom")
 
 
 def main():

@@ -5,6 +5,8 @@ Every SVG shows its final, complete frame when animation is off (static
 renderers, prefers-reduced-motion); motion is decoration on top of it.
 Called from render_assets.main().
 """
+import math
+
 from render_assets import PALETTES, SANS, MONO, OUT, esc, frame  # noqa: F401
 
 W = 1200
@@ -157,9 +159,14 @@ def glows(p, w, h, spots):
                     f'<stop offset="1" stop-color="{p[tone]}" stop-opacity="0"/></radialGradient>')
         defs.append(f'<radialGradient id="c_{tone}" cx="0" cy="0" r="1.1"><stop stop-color="{p[tone]}" stop-opacity=".09"/>'
                     f'<stop offset=".6" stop-color="{p[tone]}" stop-opacity="0"/></radialGradient>')
-    defs.append(f'<clipPath id="fclip"><rect width="{w}" height="{h}" rx="18"/></clipPath>')
+    # Slices join into one canvas, so ambient light fades out before every seam.
+    f = min(90 / h, .45)
+    defs.append(f'<linearGradient id="gfade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="{h}">'
+                f'<stop stop-color="#fff" stop-opacity="0"/><stop offset="{f:.3f}" stop-color="#fff"/>'
+                f'<stop offset="{1 - f:.3f}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
+    defs.append(f'<mask id="gmask"><rect width="{w}" height="{h}" fill="url(#gfade)"/></mask>')
     circles = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#g_{t})"/>' for cx, cy, r, t in spots)
-    return f'<defs>{"".join(defs)}</defs><g clip-path="url(#fclip)">{circles}</g>'
+    return f'<defs>{"".join(defs)}</defs><g mask="url(#gmask)">{circles}</g>'
 
 
 def section_head(p, idx, kicker, title, sub, y0=0):
@@ -181,8 +188,29 @@ def section_head(p, idx, kicker, title, sub, y0=0):
     return defs + svg, css, bottom
 
 
-def page(p, h, title, body, css):
-    return frame(p, W, h, title, body, BASE_CSS + css)
+def rnd(h):
+    """Slice heights are whole grid cells, so the grid runs on unbroken across images."""
+    return math.ceil(h / 32 - 1e-9) * 32
+
+
+SPINE = 28
+
+
+def spine(p, h, node=None, top=True, bottom=True):
+    """The vertical timeline that threads every section of the page together."""
+    y1 = 0 if top else node
+    y2 = h if bottom else node
+    s = f'<path d="M{SPINE} {y1}V{y2}" stroke="{p["border"]}" stroke-width="1.5"/>'
+    if node is not None:
+        s += (f'<path d="M{SPINE + 9} {node}H{M - 10}" stroke="{p["border"]}"/>'
+              f'<circle cx="{SPINE}" cy="{node}" r="6.5" fill="{p["bg0"]}" stroke="{p["accent"]}" stroke-width="1.6"/>'
+              f'<circle class="led" cx="{SPINE}" cy="{node}" r="2.6" fill="{p["accent"]}"/>')
+    return s
+
+
+def page(p, h, title, body, css, node=None, top=True, bottom=True):
+    h = rnd(h)
+    return frame(p, W, h, title, spine(p, h, node, top, bottom) + body, BASE_CSS + css, shape="mid")
 
 
 # ---------------------------------------------------------------- 01 profile
@@ -201,7 +229,9 @@ ABOUT = [
 
 def about(p):
     head, css, y = section_head(p, "01", "PROFILE", "The reliable layer first. The AI on top.",
-                                "Systems administrator moving into DevOps and AI-assisted operations, based in Aveiro, Portugal.")
+                                "Systems administrator moving into DevOps and AI-assisted operations, based in Aveiro, Portugal. "
+                                "I build the reliable layer underneath (Linux, Proxmox, Docker, observability), then AI tooling "
+                                "on top of it with guardrails, audit trails and a human approval step built in from day one.")
     gap = 22
     cw = (INNER - 2 * gap) / 3
     wrapped = [wrap(d, 18, cw - 52) for _, _, _, d, _ in ABOUT]
@@ -217,9 +247,9 @@ def about(p):
         out.append(text_lines(lines, x + 26, y + 150, 18, 27, p["ink2"]))
         out.append(f'<path d="M{x + 26:.1f} {y + ch - 50}H{x + cw - 26:.1f}" stroke="{p["border"]}"/>')
         out.append(mono(foot, x + 26, y + ch - 22, 13, p[tone], spread=1.6)[0])
-    H = y + ch + 48
-    body = glows(p, W, H, [(1080, 40, 360, "accent2"), (120, H, 320, "accent")]) + head + "".join(out)
-    return page(p, H, "Profile: ops background, observability first, AI that’s accountable.", body, css)
+    H = rnd(y + ch + 40)
+    body = glows(p, W, H, [(1080, 120, 360, "accent2"), (160, H - 120, 320, "accent")]) + head + "".join(out)
+    return page(p, H, "Profile: ops background, observability first, AI that’s accountable.", body, css, node=53, top=False)
 
 
 # ---------------------------------------------------------------- 02 building
@@ -268,9 +298,9 @@ def stack(p):
     css += (f".pkd{{animation:pkd 4.8s linear infinite}}.pku{{animation:pku 4.8s linear infinite}}"
             f"@keyframes pkd{{0%{{opacity:0;transform:translateY(0)}}8%,90%{{opacity:1}}100%{{opacity:0;transform:translateY({L}px)}}}}"
             f"@keyframes pku{{0%{{opacity:0;transform:translateY(0)}}8%,90%{{opacity:1}}100%{{opacity:0;transform:translateY(-{L}px)}}}}")
-    H = bot + 8 + 48
-    body = glows(p, W, H, [(1100, 60, 360, "accent"), (90, H - 40, 340, "accent2")]) + head + rails + "".join(pk) + "".join(out)
-    return page(p, H, "Control plane for AI agents: human, AIOpsBoard, Harmony and Herdr, AI engines, infrastructure.", body, css)
+    H = rnd(bot + 8 + 40)
+    body = glows(p, W, H, [(1100, 160, 360, "accent"), (120, H - 140, 340, "accent2")]) + head + rails + "".join(pk) + "".join(out)
+    return page(p, H, "Control plane for AI agents: human, AIOpsBoard, Harmony and Herdr, AI engines, infrastructure.", body, css, node=53)
 
 
 PROJECTS = [
@@ -325,8 +355,8 @@ def projects(p):
         x = M + k * colw
         out.append(tile(p, ic, x, py + 24, 46, tone))
         out.append(text_lines(lines, x + 60, py + 44, 17, 24, p["ink2"], weight=500))
-    H = py + 24 + max(46, 20 + (max(map(len, plines)) - 1) * 24 + 10) + 44
-    body = glows(p, W, H, [(600, H + 60, 420, "accent")]) + "".join(out)
+    H = rnd(py + 24 + max(46, 20 + (max(map(len, plines)) - 1) * 24 + 10) + 44)
+    body = glows(p, W, H, [(600, H - 100, 420, "accent")]) + "".join(out)
     return page(p, H, "Private projects in active development: AIOpsBoard, Harmony, Herdr Swarm Cockpit, Dobby One.", body, css)
 
 
@@ -352,32 +382,42 @@ REPOS = [
      ["QML", "VOICE", "UI"]),
 ]
 
-RW = 560
+SW = W // 2                # a repo slice is half the canvas
+CW = SW - M - SPINE        # card width: outer margin M, centre gutter 2 * SPINE
 
 
 def public_head(p):
     head, css, y = section_head(p, "03", "PUBLIC WORK", "Open infrastructure and tooling",
                                 "Monitoring stacks, automation labs and developer tools. Every card opens its repository.")
-    H = y + 6
-    body = glows(p, W, H, [(1100, 0, 300, "accent2")]) + head
-    return page(p, H, "Public work: open infrastructure and tooling.", body, css)
+    H = rnd(y - 8)
+    body = glows(p, W, H, [(1100, 60, 300, "accent2")]) + head
+    return page(p, H, "Public work: open infrastructure and tooling.", body, css, node=53)
 
 
-def repo_card(p, repo, ic, tone, name, desc, tags, n_lines):
-    lines = wrap(desc, 19, RW - 60)
-    H = 140 + (n_lines - 1) * 28 + 86
+def repo_card(p, idx, repo, ic, tone, name, desc, tags, n_lines):
+    """One half of a two-up row. Left halves carry the spine; both share the canvas grid."""
+    left = idx % 2 == 0
+    lines = wrap(desc, 18, CW - 52)
+    ch0 = 132 + (n_lines - 1) * 27 + 84
+    H = rnd(ch0 + 24)
+    ch, cy = H - 24, 12
+    cx = M if left else SPINE
     css = (".nudge{animation:nudge 3.2s ease-in-out infinite}"
            "@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translate(3px,-3px)}}")
-    body = (glows(p, RW, H, [(40, 20, 260, tone)])
-            + tile(p, ic, 30, 30, 58, tone, draw=True)
-            + f'<text class="sans" x="106" y="66" font-size="29" font-weight="800" letter-spacing="-.4" fill="{p["ink"]}">{esc(name)}</text>'
-            + mono(f"LFDM-85/{repo}", 106, 92, 13, p["mute"], weight=500)[0]
-            + f'<circle cx="{RW - 46}" cy="56" r="21" fill="{p["chip"]}" stroke="{p["panel_border"]}"/>'
-            + f'<g class="nudge"><path d="M{RW - 52} 62l12-12M{RW - 49} 50h9v9" fill="none" stroke="{p[tone]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>'
-            + text_lines(lines, 30, 140, 19, 28, p["ink2"])
-            + chips_row(p, 30, H - 58, tags)[0]
-            + f'<rect x="30" y="-1" width="44" height="3" rx="1.5" fill="{p[tone]}"/>')
-    return frame(p, RW, H, f"{name}: {desc}", body, BASE_CSS + css)
+    ax = cx + CW - 44
+    assert cx + 100 + tw(name, 27) < ax - 30, f"repo name {name} overflows"
+    body = (glows(p, SW, H, [])
+            + (spine(p, H) if left else "")
+            + card(p, cx, cy, CW, ch, tone, f"c_{tone}")
+            + tile(p, ic, cx + 26, cy + 26, 56, tone, draw=True)
+            + f'<text class="sans" x="{cx + 100}" y="{cy + 58}" font-size="27" font-weight="800" letter-spacing="-.4" fill="{p["ink"]}">{esc(name)}</text>'
+            + mono(f"LFDM-85/{repo}", cx + 100, cy + 82, 13, p["mute"], weight=500)[0]
+            + f'<circle cx="{ax}" cy="{cy + 52}" r="20" fill="{p["chip"]}" stroke="{p["panel_border"]}"/>'
+            + f'<g class="nudge"><path d="M{ax - 6} {cy + 58}l12-12M{ax - 3} {cy + 46}h9v9" fill="none" stroke="{p[tone]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>'
+            + text_lines(lines, cx + 26, cy + 132, 18, 27, p["ink2"])
+            + chips_row(p, cx + 26, cy + ch - 54, tags)[0])
+    return frame(p, SW, H, f"{name}: {desc}", body, BASE_CSS + css,
+                 shape="mid", ox=0 if left else SW, edges="l" if left else "r")
 
 
 # ---------------------------------------------------------------- 04 homelab
@@ -435,9 +475,9 @@ def homelab(p):
     out.append(text_lines(["Kubernetes", "OpenShift"], ox + 22, ly + 64, 19, 26, p["ink2"], weight=600))
     cap = "AREAS OF PRACTICE, NOT A LIVE TOPOLOGY"
     out.append(mono(cap, W / 2, hy + hh + 42, 12, p["mute"], spread=2, weight=600, anchor="middle")[0])
-    H = hy + hh + 72
-    body = glows(p, W, H, [(660, hy + 180, 420, "accent"), (1080, H, 300, "accent2")]) + head + "".join(out)
-    return page(p, H, "Homelab practice areas: firewall, Proxmox VE host with VMs, LXC, Docker and AI agents, observability, backups; Kubernetes and OpenShift are learning directions.", body, css)
+    H = rnd(hy + hh + 66)
+    body = glows(p, W, H, [(660, hy + 180, 420, "accent"), (1080, H - 120, 300, "accent2")]) + head + "".join(out)
+    return page(p, H, "Homelab practice areas: firewall, Proxmox VE host with VMs, LXC, Docker and AI agents, observability, backups; Kubernetes and OpenShift are learning directions.", body, css, node=53)
 
 
 # ---------------------------------------------------------------- 05 toolbox
@@ -478,9 +518,9 @@ def toolbox(p):
             for lab, dashed, x in row:
                 out.append(chip(p, x, y + 18 + k * (ch_h + 10), lab, size, dashed)[0])
         y += rh
-    H = y + 40
-    body = glows(p, W, H, [(1120, 80, 320, "accent"), (80, H, 300, "warm")]) + head + "".join(out)
-    return page(p, H, "Toolbox: systems, containers and automation, networking and security, observability, code, AI engineering.", body, css)
+    H = rnd(y + 24)
+    body = glows(p, W, H, [(1120, 120, 320, "accent"), (120, H - 120, 300, "warm")]) + head + "".join(out)
+    return page(p, H, "Toolbox: systems, containers and automation, networking and security, observability, code, AI engineering.", body, css, node=53)
 
 
 # ---------------------------------------------------------------- 06 how I work
@@ -515,9 +555,9 @@ def process(p):
         out.append(mono(f"STEP 0{k + 1}", x, cy + 74, 12, p["mute"], spread=2, anchor="middle")[0])
         out.append(f'<text class="sans" x="{x:.1f}" y="{cy + 106}" font-size="21" font-weight="700" text-anchor="middle" fill="{p["ink"]}">{esc(title)}</text>')
         out.append(text_lines(wrap(desc, 17, INNER / 4 - 22), x, cy + 136, 17, 25, p["mute"], anchor="middle"))
-    H = cy + 136 + 25 + 50
+    H = rnd(cy + 136 + 25 + 40)
     body = glows(p, W, H, [(600, cy, 460, "accent2")]) + defs + head + "".join(out)
-    return page(p, H, "How I work: understand the system, make it observable, automate and gate the risky, verify don’t trust.", body, css)
+    return page(p, H, "How I work: understand the system, make it observable, automate and gate the risky, verify don’t trust.", body, css, node=53)
 
 
 # ---------------------------------------------------------------- contact
@@ -543,7 +583,8 @@ def cta(p, mode):
             + f'<g clip-path="url(#bclip)"><rect class="sweep" x="{bx - 120}" y="{by}" width="90" height="{bh}" fill="url(#swG)" transform="skewX(-20)"/></g>'
             + f'<text class="sans" x="{bx + 36}" y="{by + bh / 2 + 7}" font-size="21" font-weight="800" fill="{ON_ACC[mode]}">Let’s talk on LinkedIn</text>'
             + f'<g class="nudge"><path d="M{bx + bw - 62} {by + bh / 2}h22m-8-8 8 8-8 8" fill="none" stroke="{ON_ACC[mode]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>')
-    return page(p, H, "Working on platform, DevOps or AI-operations problems? Let’s talk on LinkedIn.", body, css)
+    return page(p, H, "Working on platform, DevOps or AI-operations problems? Let’s talk on LinkedIn.", body, css,
+                node=59, bottom=False)
 
 
 # ---------------------------------------------------------------- nav pills
@@ -551,35 +592,38 @@ NAV = [("linkedin", "link", "LinkedIn"), ("building", "board", "Building"), ("wo
        ("homelab", "server", "Homelab"), ("toolbox", "box", "Toolbox")]
 
 
-def pill(p, ic, label, primary=False):
-    h = 44
-    w = round(52 + tw(label, 16) + 22 + (18 if primary else 0))
-    stroke = "url(#acc)" if primary else p["panel_border"]
-    arrow = (f'<path d="M{w - 30} {h / 2 + 5}l9-9M{w - 28} {h / 2 - 4}h7v7" fill="none" stroke="{p["accent"]}" '
+NW, NH = W // len(NAV), 64
+
+
+def nav_slice(p, i, ic, label, primary=False):
+    """One cell of the nav bar that sits flush under the hero, as part of the canvas."""
+    col = p["accent"] if primary else p["ink"]
+    lw = 26 + tw(label, 17) + (20 if primary else 0)
+    x0 = (NW - lw) / 2
+    arrow = (f'<path d="M{x0 + lw - 12} {NH / 2 + 5}l9-9M{x0 + lw - 10} {NH / 2 - 4}h7v7" fill="none" stroke="{p["accent"]}" '
              f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' if primary else "")
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">
-<title>{esc(label)}</title>
-<defs><linearGradient id="acc" x1="0" x2="1"><stop stop-color="{p['accent']}"/><stop offset="1" stop-color="{p['accent2']}"/></linearGradient></defs>
-<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{h / 2 - 1}" fill="{p['panel']}" stroke="{stroke}" stroke-width="{1.6 if primary else 1}"/>
-{icon(ic, 18, h / 2 - 9, 18, p['accent'])}
-<text x="46" y="{h / 2 + 5.5}" font-family="{SANS}" font-size="16" font-weight="600" fill="{p['ink']}">{esc(label)}</text>
-{arrow}
-</svg>
-"""
+    body = (f'<path d="M0 .5H{NW}M0 {NH - .5}H{NW}" stroke="{p["border"]}"/>'
+            + (f'<path d="M.5 20V{NH - 20}" stroke="{p["border"]}"/>' if i else "")
+            + (f'<rect x="{NW / 2 - 22}" y="0" width="44" height="2" fill="url(#acc)"/>' if primary else "")
+            + icon(ic, x0, NH / 2 - 9, 18, p["accent"])
+            + f'<text class="sans" x="{x0 + 26:.1f}" y="{NH / 2 + 6}" font-size="17" font-weight="600" fill="{col}">{esc(label)}</text>'
+            + arrow)
+    edges = "l" if i == 0 else "r" if i == len(NAV) - 1 else ""
+    return frame(p, NW, NH, label, body, shape="mid", ox=i * NW, edges=edges)
 
 
 # ---------------------------------------------------------------- write
 def write_all():
-    n_lines = max(len(wrap(r[4], 19, RW - 60)) for r in REPOS)
+    n_lines = max(len(wrap(r[4], 18, CW - 52)) for r in REPOS)
     for mode, p in PALETTES.items():
         files = {
             "about": about(p), "ai-stack": stack(p), "projects": projects(p), "work": public_head(p),
             "homelab": homelab(p), "toolbox": toolbox(p), "process": process(p), "cta": cta(p, mode),
         }
-        for r in REPOS:
-            files[f"repo-{r[0].lower()}"] = repo_card(p, *r, n_lines)
-        for key, ic, label in NAV:
-            files[f"nav-{key}"] = pill(p, ic, label, primary=key == "linkedin")
+        for i, r in enumerate(REPOS):
+            files[f"repo-{r[0].lower()}"] = repo_card(p, i, *r, n_lines)
+        for i, (key, ic, label) in enumerate(NAV):
+            files[f"nav-{key}"] = nav_slice(p, i, ic, label, primary=key == "linkedin")
         for name, svg in files.items():
             (OUT / f"{name}-{mode}.svg").write_text(svg, encoding="utf-8")
 
