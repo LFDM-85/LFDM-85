@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-  <img src="./assets/hero-dark.svg" width="100%" alt="Luís Melo. Infrastructure that runs itself. AI agents that answer to humans. Systems Administrator, DevOps, AI-assisted operations." />
+  <img src="./assets/hero-dark.svg" width="100%" alt="Luís Melo. Infrastructure that runs itself, watches itself and explains itself. AI agents that answer to humans. Systems Administrator → DevOps → AI-assisted operations. A live terminal shows AI agents planning, being reviewed, passing a human approval gate and shipping to the homelab." />
 </picture>
 
 <p align="center">

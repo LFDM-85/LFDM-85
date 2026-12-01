@@ -2,7 +2,7 @@
 <title>Layered architecture: human, AIOpsBoard, Harmony and Herdr, AI engines, infrastructure.</title>
 <style>
 .sans{font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif} .mono{font-family:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
 
 .flow{animation:dash 1.4s linear infinite}.flow2{animation:dash 1.4s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-24}}

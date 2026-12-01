@@ -2,7 +2,7 @@
 <title>Secure. Automate. Observe. Verify.</title>
 <style>
 .sans{font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif} .mono{font-family:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
 
 </style>
 <defs>
