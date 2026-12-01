@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="100" viewBox="0 0 1200 100" role="img">
+<title>Secure. Automate. Observe. Verify.</title>
+<style>
+.sans{font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif} .mono{font-family:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important}}
+
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B1220"/><stop offset="1" stop-color="#111C2E"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#7AA2C8" stroke-opacity=".07"/></pattern>
+<linearGradient id="acc" x1="0" x2="1"><stop stop-color="#5EEAD4"/><stop offset="1" stop-color="#A5B4FC"/></linearGradient>
+</defs>
+<rect width="1200" height="100" rx="18" fill="url(#bg)"/>
+<rect width="1200" height="100" rx="18" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="1199" height="99" rx="17.5" fill="none" stroke="#24344A"/>
+
+<text class="sans" x="600" y="54" font-size="20" font-weight="600" text-anchor="middle" fill="#F1F5FB">Secure <tspan fill="#5EEAD4">·</tspan> Automate <tspan fill="#5EEAD4">·</tspan> Observe <tspan fill="#5EEAD4">·</tspan> Verify</text>
+<rect x="568" y="72" width="64" height="3" rx="1.5" fill="url(#acc)"/>
+
+</svg>
