@@ -313,7 +313,7 @@ PROJECTS = [
     ("swarm", "warm", "Herdr Swarm Cockpit",
      "One workspace per project with an orchestrator, an agent swarm and a pre-push gate: secrets scan, tests and review. Routes work between models by quota.",
      ["Bash", "Python", "systemd"]),
-    ("wave", "accent", "Dobby One",
+    ("wave", "accent", "CHARLIE",
      "A Linux terminal and voice assistant that drives the AI CLIs you already use and asks before it acts. Long-term memory lives in a Markdown vault.",
      ["Python", "voice", "Markdown"]),
 ]
@@ -357,7 +357,7 @@ def projects(p):
         out.append(text_lines(lines, x + 60, py + 44, 17, 24, p["ink2"], weight=500))
     H = rnd(py + 24 + max(46, 20 + (max(map(len, plines)) - 1) * 24 + 10) + 44)
     body = glows(p, W, H, [(600, H - 100, 420, "accent")]) + "".join(out)
-    return page(p, H, "Private projects in active development: AIOpsBoard, Harmony, Herdr Swarm Cockpit, Dobby One.", body, css)
+    return page(p, H, "Private projects in active development: AIOpsBoard, Harmony, Herdr Swarm Cockpit, CHARLIE.", body, css)
 
 
 # ---------------------------------------------------------------- 03 public work
