@@ -1,313 +1,447 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T10:36:58.446Z",
-  "title": "Design System: Luís Melo: GitHub profile sheet",
+  "generatedAt": "2026-12-03T11:25:01.339Z",
+  "title": "Design System: Luís Melo: GitHub profile metro map",
   "extensions": {
     "colorMeta": {
       "ink": {
         "role": "neutral",
-        "displayName": "Drafting Ink",
+        "displayName": "Sheet Ink",
         "canonical": "oklch(25.4% 0.011 254)",
+        "theme": "light",
         "tonalRamp": [
-          "#0a0b0d",
-          "#212429",
-          "#3e4348",
-          "#5f646a",
-          "#82878d",
-          "#a7abb1",
-          "#cbced1",
-          "#edeef0"
+          "#090b0e",
+          "#24272a",
+          "#42454a",
+          "#62676c",
+          "#858a90",
+          "#aaaeb4",
+          "#cdd1d7",
+          "#ebeff4"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Key Grey",
+        "displayName": "Timetable Grey",
         "canonical": "oklch(49.5% 0.022 251)",
+        "theme": "light",
         "tonalRamp": [
           "#080c10",
-          "#1d252d",
-          "#3a434e",
-          "#5a646f",
-          "#7d8793",
-          "#a2acb7",
-          "#c9ced5",
-          "#edeff1"
+          "#21272e",
+          "#3e464f",
+          "#5d6772",
+          "#808a96",
+          "#a5afba",
+          "#c9d2dc",
+          "#e7eff9"
         ]
       },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Hairline Grey",
-        "canonical": "oklch(66.6% 0.018 251)",
-        "tonalRamp": [
-          "#080b0f",
-          "#1e252c",
-          "#3b434c",
-          "#5c646e",
-          "#7e8791",
-          "#a4acb5",
-          "#c9ced4",
-          "#edeff0"
-        ]
-      },
-      "signal-red": {
+      "control-red": {
         "role": "primary",
-        "displayName": "Approval Red",
-        "canonical": "oklch(55.3% 0.189 31)",
+        "displayName": "Control Line Red",
+        "canonical": "oklch(57.1% 0.193 29)",
+        "theme": "light",
         "tonalRamp": [
           "#240000",
-          "#4f0000",
-          "#830000",
-          "#b61e06",
-          "#e14c36",
-          "#ff7e68",
-          "#ffb7a8",
-          "#ffe7e2"
+          "#520000",
+          "#840905",
+          "#b92319",
+          "#e64d3d",
+          "#ff8575",
+          "#febfb5",
+          "#fee9e5"
+        ]
+      },
+      "homelab-blue": {
+        "role": "secondary",
+        "displayName": "Homelab Line Blue",
+        "canonical": "oklch(54.0% 0.191 257)",
+        "theme": "light",
+        "tonalRamp": [
+          "#000136",
+          "#002359",
+          "#01418e",
+          "#0160cc",
+          "#3286f9",
+          "#7ab0fd",
+          "#b6d3fe",
+          "#e5effe"
+        ]
+      },
+      "observability-green": {
+        "role": "tertiary",
+        "displayName": "Observability Line Green",
+        "canonical": "oklch(52.4% 0.140 148)",
+        "theme": "light",
+        "tonalRamp": [
+          "#001200",
+          "#00310a",
+          "#01541e",
+          "#1a7a35",
+          "#439f56",
+          "#71c47e",
+          "#9ce6a7",
+          "#c9ffcf"
+        ]
+      },
+      "public-yellow": {
+        "role": "tertiary",
+        "displayName": "Public Line Yellow",
+        "canonical": "oklch(80.9% 0.166 85)",
+        "theme": "light",
+        "tonalRamp": [
+          "#1b0400",
+          "#342300",
+          "#594100",
+          "#826000",
+          "#ad8103",
+          "#dba404",
+          "#fac95f",
+          "#feedc9"
+        ]
+      },
+      "on-line": {
+        "role": "neutral",
+        "displayName": "Plate White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "theme": "light",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
         ]
       },
       "ink-dark": {
         "role": "neutral",
-        "displayName": "Drafting Ink (dark theme)",
-        "canonical": "oklch(94.3% 0.011 244)",
+        "displayName": "Sheet Ink, dark",
+        "canonical": "oklch(97.0% 0.010 248)",
+        "theme": "dark",
         "tonalRamp": [
           "#090b0d",
-          "#202528",
-          "#3e4348",
-          "#5e6469",
-          "#81878c",
-          "#a6acb0",
-          "#cbced1",
-          "#edeeef"
+          "#24272a",
+          "#41464a",
+          "#62676c",
+          "#848a8f",
+          "#a9afb4",
+          "#cdd2d6",
+          "#ebeff3"
         ]
       },
       "muted-dark": {
         "role": "neutral",
-        "displayName": "Key Grey (dark theme)",
+        "displayName": "Timetable Grey, dark",
         "canonical": "oklch(67.7% 0.016 255)",
-        "tonalRamp": [
-          "#090b0e",
-          "#20242b",
-          "#3d434b",
-          "#5d646c",
-          "#808790",
-          "#a5abb3",
-          "#caced3",
-          "#edeef0"
-        ]
-      },
-      "rule-dark": {
-        "role": "neutral",
-        "displayName": "Hairline Grey (dark theme)",
-        "canonical": "oklch(52.9% 0.018 257)",
+        "theme": "dark",
         "tonalRamp": [
           "#090b0f",
-          "#1f242c",
-          "#3c434c",
-          "#5d646e",
-          "#7f8791",
-          "#a5abb5",
-          "#caced4",
-          "#edeef0"
+          "#23272c",
+          "#40464c",
+          "#60676f",
+          "#838a93",
+          "#a8afb7",
+          "#cbd2d9",
+          "#eaeff6"
         ]
       },
-      "signal-red-dark": {
+      "control-red-dark": {
         "role": "primary",
-        "displayName": "Approval Red (dark theme)",
-        "canonical": "oklch(73.3% 0.164 29)",
+        "displayName": "Control Line Red, dark",
+        "canonical": "oklch(68.9% 0.201 29)",
+        "theme": "dark",
         "tonalRamp": [
-          "#240000",
-          "#500000",
-          "#840000",
-          "#ad2f26",
-          "#d75749",
-          "#f78576",
-          "#ffbaaf",
-          "#ffe8e4"
+          "#250000",
+          "#510000",
+          "#860002",
+          "#bc1b16",
+          "#e9483b",
+          "#fc8778",
+          "#fcc0b7",
+          "#ffe9e5"
+        ]
+      },
+      "homelab-blue-dark": {
+        "role": "secondary",
+        "displayName": "Homelab Line Blue, dark",
+        "canonical": "oklch(70.4% 0.160 252)",
+        "theme": "dark",
+        "tonalRamp": [
+          "#00072e",
+          "#002650",
+          "#004581",
+          "#0067ba",
+          "#318ce5",
+          "#70b2fa",
+          "#b2d5fc",
+          "#e4f0fe"
+        ]
+      },
+      "observability-green-dark": {
+        "role": "tertiary",
+        "displayName": "Observability Line Green, dark",
+        "canonical": "oklch(77.8% 0.172 155)",
+        "theme": "dark",
+        "tonalRamp": [
+          "#001102",
+          "#003016",
+          "#00542c",
+          "#157946",
+          "#00a45c",
+          "#45cb80",
+          "#7feca8",
+          "#c5ffd7"
+        ]
+      },
+      "public-yellow-dark": {
+        "role": "tertiary",
+        "displayName": "Public Line Yellow, dark",
+        "canonical": "oklch(87.2% 0.172 91)",
+        "theme": "dark",
+        "tonalRamp": [
+          "#180700",
+          "#312500",
+          "#564200",
+          "#7c630b",
+          "#a58518",
+          "#d0a921",
+          "#f3cd59",
+          "#feeec0"
+        ]
+      },
+      "on-line-dark": {
+        "role": "neutral",
+        "displayName": "Plate Black",
+        "canonical": "oklch(17.6% 0.014 258)",
+        "theme": "both",
+        "tonalRamp": [
+          "#090b0e",
+          "#23272c",
+          "#41454c",
+          "#61666e",
+          "#848a92",
+          "#a9aeb6",
+          "#ccd1d9",
+          "#eaeff5"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The name in the title block, once."
+        "purpose": "The name, two lines, once per sheet (136 on the narrow sheet)."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "One section heading per slice."
+        "purpose": "The Toolbox heading, the only section heading on the sheet (36 narrow)."
       },
       "title": {
-        "displayName": "Title",
-        "purpose": "Repository names in their cells."
+        "displayName": "Station name",
+        "purpose": "Station names on the control line (26 narrow). Repository names step down to 25 (20 narrow) and homelab station names to 23 (24 narrow), same weight."
       },
       "lead": {
-        "displayName": "Lead",
-        "purpose": "The opening paragraph beside the title block."
+        "displayName": "Role",
+        "purpose": "The two-line role statement under the name (26 narrow)."
+      },
+      "label": {
+        "displayName": "Stop label",
+        "purpose": "Observability station names: one-word stops with no description."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Section introductions, measure capped at 800 units."
-      },
-      "body-small": {
-        "displayName": "Body small",
-        "purpose": "Schedule descriptions, leader notes, repository descriptions."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "The value of a field: role, place, project name, row term, link label."
+        "purpose": "Toolbox item lists, wrapped at 880 units (20 on a 29 line, 540 units, narrow)."
       },
       "caption": {
         "displayName": "Caption",
-        "purpose": "Legends, drawing captions, slugs and sublabels, in Key Grey."
+        "purpose": "Station descriptions and the note beside a line plate, always in muted."
       },
-      "key": {
-        "displayName": "Key",
-        "purpose": "Condensed capital field keys, zone letters and column numbers."
+      "small": {
+        "displayName": "Small",
+        "purpose": "Repository descriptions (wrapped at 380 units; 17 on 23 at 226 narrow) and homelab station descriptions, in muted."
+      },
+      "plate": {
+        "displayName": "Plate",
+        "purpose": "Lettering inside a line name plate."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Lettering of the LinkedIn button (20 narrow)."
       }
     },
     "shadows": [],
     "motion": [],
-    "breakpoints": []
+    "breakpoints": [
+      {
+        "name": "wide-sheet",
+        "value": "601px",
+        "purpose": "Viewport min-width at which the picture element serves the 1200-unit slices; below it the 600-unit slices. Lost for visitors who force a GitHub theme, who always get the wide sheet."
+      }
+    ],
+    "strokes": [
+      {
+        "name": "line",
+        "value": "14",
+        "purpose": "Every metro line; round caps and joins."
+      },
+      {
+        "name": "dotted-run",
+        "value": "stroke-dasharray 2 22",
+        "purpose": "Still-learning stretch of a line."
+      },
+      {
+        "name": "plate-outline",
+        "value": "2",
+        "purpose": "Outlined ink plate."
+      },
+      {
+        "name": "button-arrow",
+        "value": "2.6",
+        "purpose": "Arrow in the LinkedIn button."
+      }
+    ]
   },
   "components": [
     {
-      "name": "Title Block",
+      "name": "LinkedIn Button",
+      "kind": "button",
+      "refersTo": "button-linkedin",
+      "description": "The one filled control on the sheet, once, in the first viewport. Shipped as an SVG slice inside a link, so it has no hover state of its own; GitHub draws the focus ring.",
+      "html": "<a class=\"ds-cta\" href=\"#\">Talk on LinkedIn <svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" aria-hidden=\"true\"><path d=\"M1 14L14 1M4 1H14V11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\"/></svg></a>",
+      "css": ".ds-cta { --ds-ink:#1f2328;--ds-mut:#59636e;--ds-red:#d1372a;--ds-blue:#0969da;--ds-green:#1a7f37;--ds-yellow:#f2b600;--ds-on:#ffffff;--ds-on-yellow:#1f2328; font-family: 'Hanken Grotesk', sans-serif; } @media (prefers-color-scheme: dark) { .ds-cta { --ds-ink:#f0f6fc;--ds-mut:#9198a1;--ds-red:#ff5c4d;--ds-blue:#4aa3ff;--ds-green:#3fd684;--ds-yellow:#ffcf24;--ds-on:#0d1117;--ds-on-yellow:#0d1117; } } .ds-cta { display: inline-flex; align-items: center; gap: 14px; height: 62px; padding: 0 29px; border-radius: 31px; background: var(--ds-yellow); color: #0d1117; font-size: 24px; font-weight: 800; text-decoration: none; }"
+    },
+    {
+      "name": "Line Name Plates",
+      "kind": "chip",
+      "refersTo": "line-plate-control",
+      "description": "Names a line where it starts and labels its Toolbox row. One per line colour, plus the outlined ink plate for rows that belong to no line.",
+      "html": "<div class=\"ds-plates\"><span class=\"ds-plate ds-plate-red\">Control</span><span class=\"ds-plate ds-plate-blue\">Homelab</span><span class=\"ds-plate ds-plate-green\">Observability</span><span class=\"ds-plate ds-plate-yellow\">Public repositories</span><span class=\"ds-plate ds-plate-outline\">Code</span></div>",
+      "css": ".ds-plates { --ds-ink:#1f2328;--ds-mut:#59636e;--ds-red:#d1372a;--ds-blue:#0969da;--ds-green:#1a7f37;--ds-yellow:#f2b600;--ds-on:#ffffff;--ds-on-yellow:#1f2328; font-family: 'Hanken Grotesk', sans-serif; } @media (prefers-color-scheme: dark) { .ds-plates { --ds-ink:#f0f6fc;--ds-mut:#9198a1;--ds-red:#ff5c4d;--ds-blue:#4aa3ff;--ds-green:#3fd684;--ds-yellow:#ffcf24;--ds-on:#0d1117;--ds-on-yellow:#0d1117; } } .ds-plates { display: flex; flex-wrap: wrap; gap: 14px; } .ds-plate { display: inline-flex; align-items: center; height: 36px; padding: 0 17px; border-radius: 18px; font-size: 19px; font-weight: 800; color: var(--ds-on); } .ds-plate-red { background: var(--ds-red); } .ds-plate-blue { background: var(--ds-blue); } .ds-plate-green { background: var(--ds-green); } .ds-plate-yellow { background: var(--ds-yellow); color: var(--ds-on-yellow); } .ds-plate-outline { box-sizing: border-box; border: 2px solid var(--ds-ink); color: var(--ds-ink); padding: 0 15px; }"
+    },
+    {
+      "name": "Line With Stations",
       "kind": "custom",
-      "refersTo": "title-block",
-      "description": "Ruled block at the head of the sheet: name, then keyed fields.",
-      "html": "<div class=\"ds-tb\"><div class=\"ds-tb-name\">Luís Melo</div><div class=\"ds-tb-field\"><span class=\"ds-tb-key\">Role</span><span class=\"ds-tb-val\">Systems administrator, moving into DevOps</span></div><div class=\"ds-tb-row\"><div class=\"ds-tb-field\"><span class=\"ds-tb-key\">Based in</span><span class=\"ds-tb-val\">Aveiro, Portugal</span></div><div class=\"ds-tb-field ds-tb-split\"><span class=\"ds-tb-key\">Revised</span><span class=\"ds-tb-val\">December 2026</span></div></div></div>",
-      "css": ".ds-tb{font-family:'Sofia Sans',sans-serif;color:#1f2328;border:2.4px solid #1f2328;border-bottom-width:1.4px;width:456px}.ds-tb-name{font-size:76px;font-weight:800;letter-spacing:-.02em;padding:22px 32px 26px;line-height:1}.ds-tb-field{border-top:1.4px solid #1f2328;padding:12px 32px 14px;display:flex;flex-direction:column;gap:6px;flex:1}.ds-tb-row{display:flex}.ds-tb-split{border-left:1.4px solid #1f2328;padding-left:19px}.ds-tb-key{font-family:'Sofia Sans Condensed','Sofia Sans',sans-serif;font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#59636e;}.ds-tb-val{font-size:17.6px;font-weight:600}"
+      "refersTo": "station",
+      "description": "A 14-unit round-capped line with ink station dots every 112 units; station name in extra-bold with a muted one-line description 34 units to the right.",
+      "html": "<div class=\"ds-line\"><svg width=\"40\" height=\"250\" viewBox=\"0 0 40 250\" aria-hidden=\"true\"><path d=\"M20 12V238\" fill=\"none\" stroke=\"var(--ds-red)\" stroke-width=\"14\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"45\" r=\"9\" fill=\"var(--ds-ink)\"/><circle cx=\"20\" cy=\"157\" r=\"9\" fill=\"var(--ds-ink)\"/></svg><div class=\"ds-line-labels\"><p><b>AIOpsBoard</b><span>Kanban that AI agents operate over MCP</span></p><p><b>Harmony</b><span>coordinates AI engines: budgets, write locks</span></p></div></div>",
+      "css": ".ds-line { --ds-ink:#1f2328;--ds-mut:#59636e;--ds-red:#d1372a;--ds-blue:#0969da;--ds-green:#1a7f37;--ds-yellow:#f2b600;--ds-on:#ffffff;--ds-on-yellow:#1f2328; font-family: 'Hanken Grotesk', sans-serif; } @media (prefers-color-scheme: dark) { .ds-line { --ds-ink:#f0f6fc;--ds-mut:#9198a1;--ds-red:#ff5c4d;--ds-blue:#4aa3ff;--ds-green:#3fd684;--ds-yellow:#ffcf24;--ds-on:#0d1117;--ds-on-yellow:#0d1117; } } .ds-line { display: flex; gap: 14px; } .ds-line-labels p { margin: 0; height: 112px; padding-top: 24px; box-sizing: border-box; } .ds-line-labels p:first-child { margin-top: 0; } .ds-line-labels b { display: block; font-size: 28px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; color: var(--ds-ink); } .ds-line-labels span { display: block; margin-top: 9px; font-size: 19px; font-weight: 400; color: var(--ds-mut); }"
     },
     {
-      "name": "Link Cell",
-      "kind": "nav",
-      "refersTo": "link-cell",
-      "description": "One cell of the ruled row under the title block; jumps down the sheet.",
-      "html": "<a class=\"ds-cell\" href=\"#\"><span class=\"ds-cell-key\">Zone E</span><span class=\"ds-cell-label\">Public work</span><svg class=\"ds-cell-arrow\" width=\"8\" height=\"24\" viewBox=\"0 0 8 24\"><path d=\"M4 0V19\" stroke=\"#1f2328\" stroke-width=\"1\"/><path d=\"M4 24L1 17.6H7Z\" fill=\"#1f2328\"/></svg></a>",
-      "css": ".ds-cell{font-family:'Sofia Sans',sans-serif;position:relative;display:flex;flex-direction:column;gap:8px;width:240px;height:74px;box-sizing:border-box;padding:17px 19px;border:1.4px solid #1f2328;color:#1f2328;text-decoration:none}.ds-cell-key{font-family:'Sofia Sans Condensed','Sofia Sans',sans-serif;font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#59636e;}.ds-cell-label{font-size:18.4px;font-weight:600}.ds-cell-arrow{position:absolute;right:22px;top:29px}"
-    },
-    {
-      "name": "Contact Link Cell",
-      "kind": "nav",
-      "refersTo": "link-cell-contact",
-      "description": "The one red cell: the way to reach the person. Leaves the sheet.",
-      "html": "<a class=\"ds-cellc\" href=\"#\"><span class=\"ds-cellc-key\">Contact</span><span class=\"ds-cellc-label\">LinkedIn <svg width=\"11\" height=\"11\" viewBox=\"0 0 13 13\"><path d=\"M1 12L12 1M4 1H12V9\" fill=\"none\" stroke=\"#c9341f\" stroke-width=\"2\"/></svg></span></a>",
-      "css": ".ds-cellc{font-family:'Sofia Sans',sans-serif;display:flex;flex-direction:column;gap:8px;width:240px;height:74px;box-sizing:border-box;padding:17px 19px;border:1.4px solid #1f2328;text-decoration:none}.ds-cellc-key{font-family:'Sofia Sans Condensed','Sofia Sans',sans-serif;font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#59636e;}.ds-cellc-label{font-size:18.4px;font-weight:600;color:#c9341f;display:flex;align-items:center;gap:12px}"
-    },
-    {
-      "name": "Stack Layers",
+      "name": "Interchange",
       "kind": "custom",
-      "refersTo": "stack-layer",
-      "description": "Layered section drawing with the person layer in red and leader notes.",
-      "html": "<div class=\"ds-stack\"><div class=\"ds-layer ds-layer-person\"><span>A person</span><i class=\"ds-dot\"></i><em>Owns priorities and approves risky actions.</em></div><div class=\"ds-layer\"><span>AIOpsBoard</span><b class=\"ds-hatch\"></b><i class=\"ds-dot\"></i><em>Source of truth for all work.</em></div><div class=\"ds-layer\"><span>Infrastructure</span><i class=\"ds-dot\"></i><em>Where it all runs, observed.</em></div></div>",
-      "css": ".ds-stack{font-family:'Sofia Sans',sans-serif;color:#1f2328;width:400px;margin-right:260px}.ds-layer{position:relative;height:66px;box-sizing:border-box;border:1.4px solid #1f2328;margin-top:-1.4px;display:flex;align-items:center;padding:0 21px;font-size:22px;font-weight:600}.ds-layer-person{border:2.4px solid #c9341f;color:#c9341f;margin-top:0;z-index:1}.ds-dot{position:absolute;right:-4px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:currentColor}.ds-dot::after{content:\"\";position:absolute;left:5px;top:2px;width:34px;border-top:.8px solid #1f2328}.ds-layer em{position:absolute;left:100%;margin-left:45px;width:220px;font-style:normal;font-weight:400;font-size:16px;line-height:1.3;color:#1f2328}.ds-hatch{position:absolute;right:21px;width:14px;height:14px;border:1px solid #1f2328;background:repeating-linear-gradient(135deg,transparent 0 3.4px,#1f2328 3.4px 4.2px)}"
+      "refersTo": "interchange",
+      "description": "Where two lines meet: an ink disc of radius 17 with a 7.5 dot in the colour of the line being joined.",
+      "html": "<svg class=\"ds-interchange\" width=\"240\" height=\"120\" viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Homelab line meeting the observability line\"><path d=\"M14 40H120\" fill=\"none\" stroke=\"var(--ds-blue)\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M120 40V106\" fill=\"none\" stroke=\"var(--ds-green)\" stroke-width=\"14\" stroke-linecap=\"round\"/><circle cx=\"120\" cy=\"40\" r=\"17\" fill=\"var(--ds-ink)\"/><circle cx=\"120\" cy=\"40\" r=\"7.5\" fill=\"var(--ds-green)\"/></svg>",
+      "css": ".ds-interchange { --ds-ink:#1f2328;--ds-mut:#59636e;--ds-red:#d1372a;--ds-blue:#0969da;--ds-green:#1a7f37;--ds-yellow:#f2b600;--ds-on:#ffffff;--ds-on-yellow:#1f2328; font-family: 'Hanken Grotesk', sans-serif; } @media (prefers-color-scheme: dark) { .ds-interchange { --ds-ink:#f0f6fc;--ds-mut:#9198a1;--ds-red:#ff5c4d;--ds-blue:#4aa3ff;--ds-green:#3fd684;--ds-yellow:#ffcf24;--ds-on:#0d1117;--ds-on-yellow:#0d1117; } } "
     },
     {
-      "name": "Schedule",
+      "name": "Dotted Run",
       "kind": "custom",
-      "refersTo": "schedule-row",
-      "description": "Ruled table: ink line to open and close, hairlines between rows, condensed keys as column heads.",
-      "html": "<table class=\"ds-sched\"><thead><tr><th>Project</th><th>What it does</th><th>Built with</th></tr></thead><tbody><tr><td class=\"ds-sched-term\">AIOpsBoard</td><td>Self-hosted Kanban that AI agents operate over MCP, with WIP limits, policies and a full audit trail.</td><td>Go, SQLite, MCP</td></tr><tr><td class=\"ds-sched-term\">Harmony</td><td>Hierarchical coordinator for several AI engines with shared budgets and write locks.</td><td>Python, SQLite</td></tr></tbody></table>",
-      "css": ".ds-sched{font-family:'Sofia Sans',sans-serif;color:#1f2328;border-collapse:collapse;width:640px;border-top:1.4px solid #1f2328;border-bottom:1.4px solid #1f2328;font-size:16px;line-height:1.45}.ds-sched th{font-family:'Sofia Sans Condensed','Sofia Sans',sans-serif;font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#59636e;text-align:left;padding:10px 0;border-bottom:.8px solid #1f2328}.ds-sched td{vertical-align:top;padding:16px 32px 18px 0;border-top:.8px solid #8c959f}.ds-sched tbody tr:first-child td{border-top:0}.ds-sched-term{font-size:18.4px;font-weight:600;width:200px;white-space:nowrap}"
+      "refersTo": "station",
+      "description": "A still-learning stretch of a line: dash 2, gap 22, round caps, the line's own colour and weight. The only broken line on the sheet.",
+      "html": "<svg class=\"ds-dotted\" width=\"300\" height=\"50\" viewBox=\"0 0 300 50\" role=\"img\" aria-label=\"Solid line turning into a dotted run\"><path d=\"M14 25H130\" fill=\"none\" stroke=\"var(--ds-blue)\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M130 25H286\" fill=\"none\" stroke=\"var(--ds-blue)\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-dasharray=\"2 22\"/><circle cx=\"14\" cy=\"25\" r=\"9\" fill=\"var(--ds-ink)\"/><circle cx=\"216\" cy=\"25\" r=\"9\" fill=\"var(--ds-ink)\"/><circle cx=\"286\" cy=\"25\" r=\"9\" fill=\"var(--ds-ink)\"/></svg>",
+      "css": ".ds-dotted { --ds-ink:#1f2328;--ds-mut:#59636e;--ds-red:#d1372a;--ds-blue:#0969da;--ds-green:#1a7f37;--ds-yellow:#f2b600;--ds-on:#ffffff;--ds-on-yellow:#1f2328; font-family: 'Hanken Grotesk', sans-serif; } @media (prefers-color-scheme: dark) { .ds-dotted { --ds-ink:#f0f6fc;--ds-mut:#9198a1;--ds-red:#ff5c4d;--ds-blue:#4aa3ff;--ds-green:#3fd684;--ds-yellow:#ffcf24;--ds-on:#0d1117;--ds-on-yellow:#0d1117; } } "
     },
     {
-      "name": "Repository Cell",
+      "name": "Repository Station",
       "kind": "card",
-      "refersTo": "repo-cell",
-      "description": "A ruled, linked cell for one public repository; cells share edges in a two-column grid.",
-      "html": "<a class=\"ds-repo\" href=\"#\"><svg class=\"ds-repo-out\" width=\"11\" height=\"11\" viewBox=\"0 0 13 13\"><path d=\"M1 12L12 1M4 1H12V9\" fill=\"none\" stroke=\"#1f2328\" stroke-width=\"2\"/></svg><span class=\"ds-repo-name\">Observability Stack</span><span class=\"ds-repo-slug\">LFDM-85/observability-stack</span><span class=\"ds-repo-desc\">Docker-based monitoring for Proxmox VE: Prometheus, Grafana, Loki, Tempo, Alloy and Alertmanager.</span></a>",
-      "css": ".ds-repo{font-family:'Sofia Sans',sans-serif;position:relative;display:flex;flex-direction:column;width:424px;height:178px;box-sizing:border-box;padding:24px 22px;border:1.4px solid #1f2328;color:#1f2328;text-decoration:none}.ds-repo-out{position:absolute;right:22px;top:27px}.ds-repo-name{font-size:21.6px;font-weight:800}.ds-repo-slug{font-size:13.6px;color:#59636e;margin-top:6px}.ds-repo-desc{font-size:16px;line-height:1.45;margin-top:18px;max-width:330px}"
+      "refersTo": "station-public",
+      "description": "A stop on the yellow public line. Name and a two-line muted description hang below the dot; the whole slice is one link to the repository.",
+      "html": "<a class=\"ds-repo\" href=\"#\"><svg width=\"420\" height=\"24\" viewBox=\"0 0 420 24\" aria-hidden=\"true\"><path d=\"M0 12H420\" fill=\"none\" stroke=\"var(--ds-yellow)\" stroke-width=\"14\"/><circle cx=\"24\" cy=\"12\" r=\"10\" fill=\"var(--ds-ink)\"/></svg><b>Observability Stack</b><span>Monitoring for Proxmox VE: Prometheus, Grafana, Loki, Tempo, Alloy.</span></a>",
+      "css": ".ds-repo { --ds-ink:#1f2328;--ds-mut:#59636e;--ds-red:#d1372a;--ds-blue:#0969da;--ds-green:#1a7f37;--ds-yellow:#f2b600;--ds-on:#ffffff;--ds-on-yellow:#1f2328; font-family: 'Hanken Grotesk', sans-serif; } @media (prefers-color-scheme: dark) { .ds-repo { --ds-ink:#f0f6fc;--ds-mut:#9198a1;--ds-red:#ff5c4d;--ds-blue:#4aa3ff;--ds-green:#3fd684;--ds-yellow:#ffcf24;--ds-on:#0d1117;--ds-on-yellow:#0d1117; } } .ds-repo { display: block; width: 420px; text-decoration: none; } .ds-repo svg { display: block; } .ds-repo b { display: block; margin: 12px 0 0 12px; font-size: 25px; font-weight: 800; letter-spacing: -0.01em; color: var(--ds-ink); } .ds-repo span { display: block; margin: 8px 0 0 12px; max-width: 380px; font-size: 18px; line-height: 24px; color: var(--ds-mut); }"
     },
     {
-      "name": "Drawing Box",
+      "name": "Toolbox Key Row",
       "kind": "custom",
-      "refersTo": "drawing-box",
-      "description": "Diagram vocabulary: a solid box is in place, a dashed box is still being learned.",
-      "html": "<div class=\"ds-dbox-row\"><div class=\"ds-dbox\"><b>Firewall</b><span>OPNsense · ACLs</span></div><div class=\"ds-dbox ds-dbox-next\"><i>Learning next</i><b>Kubernetes, OpenShift</b></div></div>",
-      "css": ".ds-dbox-row{font-family:'Sofia Sans',sans-serif;display:flex;gap:40px;color:#1f2328}.ds-dbox{width:150px;height:68px;box-sizing:border-box;border:1.4px solid #1f2328;padding:12px 14px;display:flex;flex-direction:column;gap:5px}.ds-dbox b{font-size:16.8px;font-weight:600}.ds-dbox span{font-size:13.6px;color:#59636e}.ds-dbox-next{border:1.2px dashed #1f2328;width:190px}.ds-dbox i{font-family:'Sofia Sans Condensed','Sofia Sans',sans-serif;font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#59636e;font-style:normal}.ds-dbox-next b{font-size:15.2px}"
-    },
-    {
-      "name": "Numbered Notes",
-      "kind": "custom",
-      "refersTo": "schedule-row",
-      "description": "General-notes block: grey numeral, semibold lead phrase, plain text.",
-      "html": "<ol class=\"ds-notes\"><li><b>Understand the system.</b> See the whole before touching one part of it.</li><li><b>Make it observable.</b> Metrics, logs and an audit trail ship with the feature.</li></ol>",
-      "css": ".ds-notes{font-family:'Sofia Sans',sans-serif;color:#1f2328;list-style:none;margin:0;padding:0;counter-reset:n;font-size:17.6px}.ds-notes li{counter-increment:n;position:relative;padding-left:29px;line-height:30px}.ds-notes li::before{content:counter(n);position:absolute;left:0;font-weight:600;color:#59636e}.ds-notes b{font-weight:600;margin-right:8px}"
+      "refersTo": "line-plate-homelab",
+      "description": "The map key: a line plate on the left, its item list in body type from x 250 in a column 880 units wide.",
+      "html": "<div class=\"ds-key\"><span class=\"ds-key-plate\">Homelab</span><p>Linux (Debian, Ubuntu, Arch), Proxmox VE, LXC, systemd, Bash, Docker, Compose, Ansible, CI/CD, OPNsense</p></div>",
+      "css": ".ds-key { --ds-ink:#1f2328;--ds-mut:#59636e;--ds-red:#d1372a;--ds-blue:#0969da;--ds-green:#1a7f37;--ds-yellow:#f2b600;--ds-on:#ffffff;--ds-on-yellow:#1f2328; font-family: 'Hanken Grotesk', sans-serif; } @media (prefers-color-scheme: dark) { .ds-key { --ds-ink:#f0f6fc;--ds-mut:#9198a1;--ds-red:#ff5c4d;--ds-blue:#4aa3ff;--ds-green:#3fd684;--ds-yellow:#ffcf24;--ds-on:#0d1117;--ds-on-yellow:#0d1117; } } .ds-key { display: grid; grid-template-columns: 194px 1fr; align-items: start; max-width: 1074px; } .ds-key-plate { justify-self: start; display: inline-flex; align-items: center; height: 36px; padding: 0 17px; border-radius: 18px; background: var(--ds-blue); color: var(--ds-on); font-size: 19px; font-weight: 800; } .ds-key p { margin: 2px 0 0; font-size: 21px; line-height: 31px; color: var(--ds-ink); }"
     }
   ],
   "narrative": {
-    "northStar": "The Drawing Sheet",
-    "overview": "The whole profile is one engineering drawing sheet: a heavy border with numbered columns and lettered zones in its margin, a ruled title block, a layered section drawing with leader notes, schedules, a block diagram and numbered general notes. It is drawn in ink linework directly on GitHub's own page ground, so it carries no background of its own and holds in both the light and the dark theme. Nothing on the sheet is a surface; everything is a line, a letter or a mark.\n\nThe sheet is dense where a drawing is dense (schedules, the stack, the homelab diagram) and open between sections, where only the border and one zone tick continue. Hierarchy comes from three line weights and four type weights, never from tint, fill or depth. One red exists and it means one thing: a person decides here.\n\nThe system was built to remove two things the owner named: decoration (glows, a fake live terminal, number tiles, icons in cards, chips, a ticker) and slogan copy. It does not replace them with quieter decoration. A mark is on the sheet only when it encodes a fact: hatching means private, a dashed line means still learning, an arrow means direction of flow or a link that leaves the sheet.",
+    "northStar": "The Transit Map",
+    "overview": "The profile is a single metro map. A reader takes in the name and role, follows the red control line down through the private projects to where it meets the blue homelab line, rides on to the green observability line and the yellow public repositories line, and can leave for LinkedIn from the one yellow button. Structure is carried by the lines themselves: where a topic starts, a plate names it; where two topics meet, an interchange marks it; where knowledge is still being built, the line turns to dots.\n\nThe map is drawn by `tools/render.py` and nothing else. GitHub's Markdown sanitizer allows no CSS, scripts or web fonts, so each sheet is built on one canvas with lettering outlined to paths, then cropped into SVG slices that `README.md` stacks edge to edge; slices exist so that the button and each repository station can be links. The slices have no background and sit on GitHub's canvas in either theme, which is why every colour has a light and a dark value.\n\nThis system replaced an earlier ink-linework \"Drawing Sheet\" that the owner rejected as dry, text-heavy and lifeless. The confirmed rejections on the other side are the dark-dashboard decorations the owner called AI slop: glows, a fake live terminal, number tiles, icons in cards, chips, a ticker, and slogan copy. The map answers both: colour and presence, very little text.",
     "keyCharacteristics": [
-      "Transparent ground: every slice sits on GitHub's page colour, with a light and a dark ink set chosen by the reader's theme.",
-      "Three line weights only: border (3), drawn objects (1.75), leaders and rules (1), on a 1200-unit sheet.",
-      "One family, Sofia Sans, in three weights plus a condensed cut for capital field keys; all lettering is outlined to paths.",
-      "Every vertical sits on the 150-unit module (the sheet width divided by 8) or on a shared text origin 24 units inside it.",
-      "One red, reserved for the point where a person decides: the approval layer of the stack and the way to contact him.",
-      "Square corners, no fills behind content, no shadow, no gradient, no motion."
+      "One drawing: a metro map on GitHub's own ground, transparent in both themes.",
+      "Four line colours with fixed meaning, plus ink and one muted grey.",
+      "Lines 14 units thick with round caps and rounded bends; ink station dots; ringed interchanges.",
+      "Hanken Grotesk outlined to paths, in three weights: 800, 600, 400.",
+      "Two sheets, 1200 and 600 units wide, each in dark and light, cut into linkable slices.",
+      "Flat: no panels, cards, shadows, gradients or motion."
     ],
     "rules": [
       {
-        "name": "The One Red Rule",
-        "section": "colors",
-        "body": "Red marks only the place where a person decides or is reached: the \"A person\" layer of the stack, the LinkedIn cell and the closing contact link. It never marks emphasis, status, a heading or a hover. If a red element is not a person's decision or the way to that person, it is wrong."
+        "name": "The Fixed Lines Rule",
+        "body": "Four colours, four meanings, never reassigned: red is control, blue is homelab, green is observability, yellow is public repositories. A colour appears only as its line, its plate, or the centre dot of an interchange onto that line. A fifth topic gets the outlined ink plate, not a fifth colour.",
+        "section": "colors"
       },
       {
         "name": "The Borrowed Ground Rule",
-        "section": "colors",
-        "body": "The sheet has no background colour. Slices are transparent and take GitHub's page ground in either theme, so every colour ships as a light and a dark pair and nothing may depend on a fill behind it."
+        "body": "No slice paints a background. The sheet sits on GitHub's own canvas in either theme, so every colour is chosen twice, once against white and once against GitHub's dark ground, and both palettes change together.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Fill Rule",
+        "body": "The yellow LinkedIn button is the only filled control on the sheet and appears once. Its lettering is plate black in both themes.",
+        "section": "colors"
       },
       {
         "name": "The Outlined Lettering Rule",
-        "section": "typography",
-        "body": "GitHub loads no web fonts inside README images, so every glyph is shaped with kerning and ligatures and written as an outline path. Never ship live SVG text, and never let a system face stand in for Sofia Sans."
-      },
-      {
-        "name": "The Field Key Rule",
-        "section": "typography",
-        "body": "Condensed capitals are field keys: they name the value in a ruled cell (Role, Based in, Revised, a schedule column, a zone, a drawing-box title, an axis). They never sit above a section heading, and no heading has one."
-      },
-      {
-        "name": "The Module Rule",
-        "section": "layout",
-        "body": "Every vertical line sits on a multiple of 150 units (the 1200-unit sheet divided by 8). Text never sits on a line: it starts 24 units inside one, at 324 and 924, or at the 70-unit content edge."
-      },
-      {
-        "name": "The Continuous Border Rule",
-        "section": "layout",
-        "body": "Slices stack with no gap, so the 3-unit border runs unbroken down both sides from the title block to the closing line. Any new slice draws its own length of border and its own zone tick, or the sheet breaks."
-      },
-      {
-        "name": "The Ink Only Rule",
-        "section": "elevation",
-        "body": "There is no depth on the sheet: no shadow, no tint, no overlap, no blur. Importance is a heavier line or a heavier letter, and nothing else."
+        "body": "All lettering is Hanken Grotesk shaped with HarfBuzz (kerning and ligatures on) and written as glyph outlines. No text element, no font reference and no fallback face ever reaches the SVG, because GitHub loads none.",
+        "section": "typography"
       },
       {
         "name": "The Three Weights Rule",
-        "section": "shapes",
-        "body": "A line is a border (3), a drawn object (1.75) or a leader or rule (1). Table and schedule rows are separated by hairlines in the rule grey and closed, top and bottom, by an object-weight line in ink."
+        "body": "800 for names, plates and the button; 600 for the role and one-word stops; 400 for everything explanatory. Muted is always 400. Nothing is italic, uppercase or letter-spaced wide; only the three largest sizes are tightened.",
+        "section": "typography"
       },
       {
-        "name": "The Marks Mean Something Rule",
-        "section": "shapes",
-        "body": "Hatching means a private repository. A dashed line means still learning. A diagonal arrow with a corner means the link leaves the sheet; a down arrow means it jumps down the sheet. No mark is used for anything else, and no other marks exist."
+        "name": "The Two Sheets Rule",
+        "body": "There are two drawings, not one scaled drawing: 1200 units wide with the control line down the right and the other lines running across, and 600 units wide with the same network run top to bottom. Type on the narrow sheet stays within a few units of the wide sheet because the narrow sheet is shown at roughly half the scale.",
+        "section": "layout"
+      },
+      {
+        "name": "The Wide First Rule",
+        "body": "Each picture lists its two wide sources (min-width 601px, dark then light) before its two narrow ones. GitHub rewrites prefers-color-scheme sources for visitors who force a theme and drops the width condition, so the first source wins; this order makes that fallback the wide sheet.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "No shadows, gradients, glows, panels, cards or motion. Depth is drawing order only: lines first, stations on top of them, lettering last.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Round Cap Rule",
+        "body": "Every stroke end is round and every bend is a quadratic corner of 44 units (30 to 36 on the narrow sheet), clamped to half the shorter leg. There are no square caps, mitred corners or diagonal runs other than the one jog where the narrow control line steps aside.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Dotted Run Rule",
+        "body": "A dotted run (dash 2, gap 22, round caps, the line's own colour and weight) means still learning. It is the only broken line on the sheet and is never used as decoration or as a divider.",
+        "section": "shapes"
       }
     ],
     "dos": [
-      "Do draw on a 1200-unit sheet with the border 30 units in and content between 70 and 1130; place every vertical on a multiple of 150.",
-      "Do start text columns at 70, 324 and 924 so every schedule on the sheet shares the same origins.",
-      "Do ship every slice twice, in the light and the dark ink set, with no background, and select them with a picture element and prefers-color-scheme.",
-      "Do keep to three line weights (3, 1.75, 1) and close every schedule with an object-weight ink line.",
-      "Do outline all lettering from the Sofia Sans files in tools/fonts and put the full wording of every slice in its alt text, since the drawing itself is not readable text.",
-      "Do give each new full-width section its next zone letter (the sequence skips I) and 64 units of space below its last line.",
-      "Do make a link by making the whole ruled cell or slice the link, and mark where it goes with a down arrow (on this sheet) or the diagonal out-arrow (off it)."
+      "Do change tokens only in `tools/render.py` (the `PAL` palettes, `WEIGHT`, and the geometry in `wide()` and `narrow()`), then run `uv run tools/render.py`; it rewrites every slice in `assets/` and `README.md` together.",
+      "Do draw every line at 14 units with round caps, and put an ink station dot (radius 9; radius 10 on the public line) wherever the line has something to say.",
+      "Do mark a meeting of two lines with an interchange: an ink disc of radius 17 with a 7.5 dot in the colour of the line being joined.",
+      "Do name each line once with a plate in its own colour (36 high, fully rounded, 19-unit extra-bold lettering, 17 units of side padding), with any note beside it in muted at 19.",
+      "Do keep both themes and both widths in step: every slice ships as wide and narrow, dark and light, cut from the same canvas.",
+      "Do cut a slice wherever something must be a link, and give every picture alt text that carries the facts drawn in it.",
+      "Do say what is true at the size it is true: the homelab line carries the note \"areas of practice, not a live topology\" and the control line \"private, in development\"."
     ],
     "donts": [
-      "Don't add glows, gradients, shadows, a fake \"live\" terminal, number tiles, a ticker or any motion; the owner removed these by name.",
-      "Don't set tools, tags or skills as chips or badges; they are comma-separated words on a schedule row.",
-      "Don't put icons in cells or beside headings. The only marks are the arrows, the leader dot, the hatched swatch and the dashed line, each with its one meaning.",
-      "Don't fill a shape to make a panel or a card. Fill belongs to lettering, arrowheads and leader dots only.",
-      "Don't use red for emphasis, state or decoration, and don't introduce a second accent.",
-      "Don't round a corner or separate cells with gaps; neighbouring cells share one ruled edge.",
-      "Don't give the sheet its own background or rely on one; it must read on both of GitHub's grounds."
+      "Don't give a slice a background, a frame or a panel; the ground belongs to GitHub.",
+      "Don't add a fifth line colour, tint a colour, or use a line colour for lettering on the ground.",
+      "Don't add shadows, gradients, glows or animation to any slice.",
+      "Don't use a dotted line for anything other than a still-learning run.",
+      "Don't add a second filled button or a second way to reach him; one LinkedIn button, once.",
+      "Don't put live text, a font-family or an external reference inside an SVG; GitHub will not load it.",
+      "Don't reorder the picture sources so a narrow source comes first; forced-theme visitors on desktop would get the phone sheet.",
+      "Don't bring back the rejected decoration (glows, a fake live terminal, number tiles, icons in cards, chips, a ticker) or slogan copy."
     ]
   }
 }

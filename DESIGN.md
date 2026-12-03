@@ -1,247 +1,281 @@
 ---
-name: "Luís Melo: GitHub profile sheet"
-description: "One engineering drawing sheet in ink linework on GitHub's own ground, light and dark."
+name: "Luís Melo: GitHub profile metro map"
+description: "One metro map on GitHub's own ground: four coloured lines, ink stations, outlined Hanken Grotesk, dark and light, wide and narrow."
 colors:
   ink: "#1f2328"
   muted: "#59636e"
-  rule: "#8c959f"
-  signal-red: "#c9341f"
-  ink-dark: "#e6edf3"
+  control-red: "#d1372a"
+  homelab-blue: "#0969da"
+  observability-green: "#1a7f37"
+  public-yellow: "#f2b600"
+  on-line: "#ffffff"
+  ink-dark: "#f0f6fc"
   muted-dark: "#9198a1"
-  rule-dark: "#656c76"
-  signal-red-dark: "#ff7b6b"
+  control-red-dark: "#ff5c4d"
+  homelab-blue-dark: "#4aa3ff"
+  observability-green-dark: "#3fd684"
+  public-yellow-dark: "#ffcf24"
+  on-line-dark: "#0d1117"
 typography:
   display:
-    fontFamily: "Sofia Sans"
-    fontSize: "96px"
+    fontFamily: "Hanken Grotesk"
+    fontSize: "168px"
     fontWeight: 800
-    letterSpacing: "-0.02em"
+    lineHeight: 0.88
+    letterSpacing: "-0.045em"
   headline:
-    fontFamily: "Sofia Sans"
+    fontFamily: "Hanken Grotesk"
     fontSize: "40px"
     fontWeight: 800
-    letterSpacing: "-0.012em"
+    letterSpacing: "-0.02em"
   title:
-    fontFamily: "Sofia Sans"
-    fontSize: "27px"
+    fontFamily: "Hanken Grotesk"
+    fontSize: "28px"
     fontWeight: 800
+    letterSpacing: "-0.01em"
   lead:
-    fontFamily: "Sofia Sans"
+    fontFamily: "Hanken Grotesk"
     fontSize: "27px"
-    fontWeight: 400
-    lineHeight: 1.48
-  body:
-    fontFamily: "Sofia Sans"
-    fontSize: "23px"
-    fontWeight: 400
-    lineHeight: 1.48
-  body-small:
-    fontFamily: "Sofia Sans"
-    fontSize: "20px"
-    fontWeight: 400
-    lineHeight: 1.45
+    fontWeight: 600
+    lineHeight: 1.3
   label:
-    fontFamily: "Sofia Sans"
+    fontFamily: "Hanken Grotesk"
     fontSize: "22px"
     fontWeight: 600
-    lineHeight: 1.45
+  body:
+    fontFamily: "Hanken Grotesk"
+    fontSize: "21px"
+    fontWeight: 400
+    lineHeight: 1.48
   caption:
-    fontFamily: "Sofia Sans"
+    fontFamily: "Hanken Grotesk"
+    fontSize: "19px"
+    fontWeight: 400
+  small:
+    fontFamily: "Hanken Grotesk"
     fontSize: "18px"
     fontWeight: 400
-  key:
-    fontFamily: "Sofia Sans Condensed"
-    fontSize: "15px"
-    fontWeight: 600
-    letterSpacing: "0.07em"
+    lineHeight: 1.33
+  plate:
+    fontFamily: "Hanken Grotesk"
+    fontSize: "19px"
+    fontWeight: 800
+  button:
+    fontFamily: "Hanken Grotesk"
+    fontSize: "24px"
+    fontWeight: 800
+rounded:
+  plate: "18px"
+  button: "31px"
+  line-bend: "44px"
+  line-bend-narrow: "30px"
 spacing:
-  sheet: "1200px"
-  module: "150px"
-  gutter: "30px"
-  content-edge: "70px"
-  text-inset: "24px"
-  cell-inset: "28px"
-  section-foot: "64px"
+  sheet-wide: "1200px"
+  sheet-narrow: "600px"
+  margin-wide: "56px"
+  margin-narrow: "26px"
+  station-pitch: "112px"
+  station-pitch-narrow: "104px"
+  label-offset: "34px"
+  repo-row: "150px"
+  repo-row-narrow: "190px"
+  toolbox-row-gap: "54px"
 components:
-  title-block:
+  line-plate-control:
+    backgroundColor: "{colors.control-red}"
+    textColor: "{colors.on-line}"
+    typography: "{typography.plate}"
+    rounded: "{rounded.plate}"
+    height: "36px"
+    padding: "0 17px"
+  line-plate-homelab:
+    backgroundColor: "{colors.homelab-blue}"
+    textColor: "{colors.on-line}"
+    typography: "{typography.plate}"
+    rounded: "{rounded.plate}"
+    height: "36px"
+    padding: "0 17px"
+  line-plate-observability:
+    backgroundColor: "{colors.observability-green}"
+    textColor: "{colors.on-line}"
+    typography: "{typography.plate}"
+    rounded: "{rounded.plate}"
+    height: "36px"
+    padding: "0 17px"
+  line-plate-public:
+    backgroundColor: "{colors.public-yellow}"
     textColor: "{colors.ink}"
-    typography: "{typography.display}"
-    width: "570px"
-  field-cell:
+    typography: "{typography.plate}"
+    rounded: "{rounded.plate}"
+    height: "36px"
+    padding: "0 17px"
+  line-plate-outline:
     textColor: "{colors.ink}"
-    typography: "{typography.label}"
-  link-cell:
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    width: "300px"
-    height: "92px"
-  link-cell-contact:
-    textColor: "{colors.signal-red}"
-    typography: "{typography.label}"
-    width: "300px"
-    height: "92px"
-  repo-cell:
+    typography: "{typography.plate}"
+    rounded: "{rounded.plate}"
+    height: "36px"
+    padding: "0 17px"
+  button-linkedin:
+    backgroundColor: "{colors.public-yellow}"
+    textColor: "{colors.on-line-dark}"
+    typography: "{typography.button}"
+    rounded: "{rounded.button}"
+    height: "62px"
+    padding: "0 29px"
+  station:
+    backgroundColor: "{colors.ink}"
+    size: "18px"
+  station-public:
+    backgroundColor: "{colors.ink}"
+    size: "20px"
+  interchange:
+    backgroundColor: "{colors.ink}"
+    size: "34px"
+  station-label:
     textColor: "{colors.ink}"
     typography: "{typography.title}"
-    padding: "28px"
-    height: "222px"
-  stack-layer:
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    width: "600px"
-    height: "84px"
-  stack-layer-person:
-    textColor: "{colors.signal-red}"
-    typography: "{typography.label}"
-    width: "600px"
-    height: "84px"
-  schedule-row:
-    textColor: "{colors.ink}"
-    typography: "{typography.body-small}"
-  drawing-box:
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    padding: "18px"
-    height: "84px"
-  private-swatch:
-    textColor: "{colors.ink}"
-    size: "18px"
+  station-note:
+    textColor: "{colors.muted}"
+    typography: "{typography.caption}"
 ---
 
-# Design System: Luís Melo: GitHub profile sheet
+# Design System: Luís Melo: GitHub profile metro map
 
 ## Overview
 
-**Creative North Star: "The Drawing Sheet"**
+**Creative North Star: "The Transit Map"**
 
-The whole profile is one engineering drawing sheet: a heavy border with numbered columns and lettered zones in its margin, a ruled title block, a layered section drawing with leader notes, schedules, a block diagram and numbered general notes. It is drawn in ink linework directly on GitHub's own page ground, so it carries no background of its own and holds in both the light and the dark theme. Nothing on the sheet is a surface; everything is a line, a letter or a mark.
+The profile is a single metro map. A reader takes in the name and role, follows the red control line down through the private projects to where it meets the blue homelab line, rides on to the green observability line and the yellow public repositories line, and can leave for LinkedIn from the one yellow button. Structure is carried by the lines themselves: where a topic starts, a plate names it; where two topics meet, an interchange marks it; where knowledge is still being built, the line turns to dots.
 
-The sheet is dense where a drawing is dense (schedules, the stack, the homelab diagram) and open between sections, where only the border and one zone tick continue. Hierarchy comes from three line weights and four type weights, never from tint, fill or depth. One red exists and it means one thing: a person decides here.
+The map is drawn by `tools/render.py` and nothing else. GitHub's Markdown sanitizer allows no CSS, scripts or web fonts, so each sheet is built on one canvas with lettering outlined to paths, then cropped into SVG slices that `README.md` stacks edge to edge; slices exist so that the button and each repository station can be links. The slices have no background and sit on GitHub's canvas in either theme, which is why every colour has a light and a dark value.
 
-The system was built to remove two things the owner named: decoration (glows, a fake live terminal, number tiles, icons in cards, chips, a ticker) and slogan copy. It does not replace them with quieter decoration. A mark is on the sheet only when it encodes a fact: hatching means private, a dashed line means still learning, an arrow means direction of flow or a link that leaves the sheet.
+This system replaced an earlier ink-linework "Drawing Sheet" that the owner rejected as dry, text-heavy and lifeless. The confirmed rejections on the other side are the dark-dashboard decorations the owner called AI slop: glows, a fake live terminal, number tiles, icons in cards, chips, a ticker, and slogan copy. The map answers both: colour and presence, very little text.
 
 **Key Characteristics:**
-- Transparent ground: every slice sits on GitHub's page colour, with a light and a dark ink set chosen by the reader's theme.
-- Three line weights only: border (3), drawn objects (1.75), leaders and rules (1), on a 1200-unit sheet.
-- One family, Sofia Sans, in three weights plus a condensed cut for capital field keys; all lettering is outlined to paths.
-- Every vertical sits on the 150-unit module (the sheet width divided by 8) or on a shared text origin 24 units inside it.
-- One red, reserved for the point where a person decides: the approval layer of the stack and the way to contact him.
-- Square corners, no fills behind content, no shadow, no gradient, no motion.
-
-All measurements in this file are drawing units on a 1200-unit-wide sheet (SVG user units; the frontmatter writes them as px). GitHub scales the sheet to its content column, so on a desktop one unit shows at roughly 0.7 to 0.85 px. The generator, `tools/render.py`, is the source of truth for every value here.
+- One drawing: a metro map on GitHub's own ground, transparent in both themes.
+- Four line colours with fixed meaning, plus ink and one muted grey.
+- Lines 14 units thick with round caps and rounded bends; ink station dots; ringed interchanges.
+- Hanken Grotesk outlined to paths, in three weights: 800, 600, 400.
+- Two sheets, 1200 and 600 units wide, each in dark and light, cut into linkable slices.
+- Flat: no panels, cards, shadows, gradients or motion.
 
 ## Colors
 
-One ink, one grey for keys, one grey for hairlines and one red, each in a light-theme and a dark-theme value. The ground is not ours: it is whatever GitHub paints behind the README.
+Signal colours on a borrowed ground: four saturated line colours, one ink, one grey, each defined twice so the same map reads on GitHub's white and on its dark canvas. Values are the `PAL` dictionary in `tools/render.py`; the frontmatter mirrors it and `-dark` keys are the dark-theme partners.
 
 ### Primary
-- **Approval Red** (`signal-red`, and `signal-red-dark` on the dark theme): the 3-unit outline, label and leader dot of the "A person" layer; the LinkedIn cell's label and out-arrow; the underlined contact link at the foot of the sheet. Nowhere else.
+- **Control Line Red** (`control-red`, dark `control-red-dark`): The control line (private projects, top to bottom) and its plate; the centre dot of the AI agents interchange.
+
+### Secondary
+- **Homelab Line Blue** (`homelab-blue`, dark `homelab-blue-dark`): The homelab line, its dotted learning-next run, and its plate.
+
+### Tertiary
+- **Observability Line Green** (`observability-green`, dark `observability-green-dark`): The observability line and its plate; the centre dot of the Docker interchange.
+- **Public Line Yellow** (`public-yellow`, dark `public-yellow-dark`): The public repositories line and its plate, and the one filled button on the sheet.
 
 ### Neutral
-- **Drafting Ink** (`ink` / `ink-dark`): all lettering at reading sizes, the sheet border, every drawn object, arrowheads, leader lines, hatching and the closing line of each schedule. Tuned to GitHub's own text colour in each theme, so the sheet reads as part of the page.
-- **Key Grey** (`muted` / `muted-dark`): condensed capital field keys, zone letters and column numbers, list numerals, repository slugs, captions and drawing-box sublabels.
-- **Hairline Grey** (`rule` / `rule-dark`): linework only: the hairlines between schedule rows, zone ticks, column ticks and the divider inside the host box. It is too light for lettering and is never used for it.
+- **Sheet Ink** (`ink`, dark `ink-dark`): All lettering, every station dot, the ring of every interchange, the outlined Code plate.
+- **Timetable Grey** (`muted`, dark `muted-dark`): Second line under a station name, the note beside a line plate, place name.
+- **Plate White** (`on-line`): Lettering on red, blue and green plates. The yellow plate takes ink instead, since white fails on yellow.
+- **Plate Black** (`on-line-dark`): Dark theme: lettering on every coloured plate. Both themes: lettering and arrow of the yellow button.
 
 ### Named Rules
-**The One Red Rule.** Red marks only the place where a person decides or is reached: the "A person" layer of the stack, the LinkedIn cell and the closing contact link. It never marks emphasis, status, a heading or a hover. If a red element is not a person's decision or the way to that person, it is wrong.
+**The Fixed Lines Rule.** Four colours, four meanings, never reassigned: red is control, blue is homelab, green is observability, yellow is public repositories. A colour appears only as its line, its plate, or the centre dot of an interchange onto that line. A fifth topic gets the outlined ink plate, not a fifth colour.
 
-**The Borrowed Ground Rule.** The sheet has no background colour. Slices are transparent and take GitHub's page ground in either theme, so every colour ships as a light and a dark pair and nothing may depend on a fill behind it.
+**The Borrowed Ground Rule.** No slice paints a background. The sheet sits on GitHub's own canvas in either theme, so every colour is chosen twice, once against white and once against GitHub's dark ground, and both palettes change together.
+
+**The One Fill Rule.** The yellow LinkedIn button is the only filled control on the sheet and appears once. Its lettering is plate black in both themes.
 
 ## Typography
 
-**Display Font:** Sofia Sans (variable, weights 400, 600 and 800 in use)
-**Body Font:** Sofia Sans
-**Label/Mono Font:** Sofia Sans Condensed 600, capitals, for field keys only
+**Display Font:** Hanken Grotesk (variable, weight axis; outlined to paths, so there is no fallback)
+**Body Font:** Hanken Grotesk
 
-**Character:** A DIN-lineage sans, the lettering of a technical drawing: plain, even, slightly narrow. One family carries the whole sheet; contrast comes from weight (400, 600, 800) and from the condensed capitals of the keys.
+**Character:** One friendly, slightly geometric grotesque doing every job, from a 168-unit name to 18-unit notes. Contrast comes from weight and size alone: heavy names against light grey explanations, the way a network map sets station names against service notes.
+
+Sizes are SVG user units on the 1200-unit sheet; the frontmatter writes them as px. The README column shows that sheet at roughly 70 to 80 percent, so 18 units is the floor.
 
 ### Hierarchy
-- **Display** (800, 96 units, tracking -0.02em): the name in the title block. Once on the sheet.
-- **Headline** (800, 40 units, tracking -0.012em): one per section, baseline 106 units below the top of its slice. The closing question is set at 36 in the same style.
-- **Title** (800, 27 units): repository names in their cells.
-- **Lead** (400, 27 units, 40-unit leading): the opening paragraph beside the title block.
-- **Body** (400, 23 units, 34-unit leading): section introductions, measure capped at 800 units and re-broken so the last line is never a stub.
-- **Body small** (400, 20 units, 29-unit leading; 26 in leader notes): schedule descriptions, leader notes, repository descriptions, lists inside drawing boxes.
-- **Label** (600, 21 to 23 units; 28 in the stack layers): the value of a field: role, place, revision, project name, row term, link-cell label, lead phrase of a numbered note, drawing-box name. Regular-weight text on the same row is set at the same size.
-- **Caption** (400, 17 to 18 units, Key Grey): drawing captions, legend lines, repository slugs, box sublabels.
-- **Key** (Condensed 600, 15 units, 16 for zone letters and column numbers, tracking 0.07em, capitals, Key Grey): field keys and axis labels; ink when it titles a drawing box.
+- **Display** (`display`: 800, 168 units, line-height 0.88, -0.045em): The name, two lines, once per sheet (136 on the narrow sheet).
+- **Headline** (`headline`: 800, 40 units, -0.02em): The Toolbox heading, the only section heading on the sheet (36 narrow).
+- **Station name** (`title`: 800, 28 units, -0.01em): Station names on the control line (26 narrow). Repository names step down to 25 (20 narrow) and homelab station names to 23 (24 narrow), same weight.
+- **Role** (`lead`: 600, 27 units, line-height 1.3): The two-line role statement under the name (26 narrow).
+- **Stop label** (`label`: 600, 22 units): Observability station names: one-word stops with no description.
+- **Body** (`body`: 400, 21 units, line-height 1.48): Toolbox item lists, wrapped at 880 units (20 on a 29 line, 540 units, narrow).
+- **Caption** (`caption`: 400, 19 units): Station descriptions and the note beside a line plate, always in muted.
+- **Small** (`small`: 400, 18 units, line-height 1.33): Repository descriptions (wrapped at 380 units; 17 on 23 at 226 narrow) and homelab station descriptions, in muted.
+- **Plate** (`plate`: 800, 19 units): Lettering inside a line name plate.
+- **Button** (`button`: 800, 24 units): Lettering of the LinkedIn button (20 narrow).
 
 ### Named Rules
-**The Outlined Lettering Rule.** GitHub loads no web fonts inside README images, so every glyph is shaped with kerning and ligatures and written as an outline path. Never ship live SVG text, and never let a system face stand in for Sofia Sans.
+**The Outlined Lettering Rule.** All lettering is Hanken Grotesk shaped with HarfBuzz (kerning and ligatures on) and written as glyph outlines. No text element, no font reference and no fallback face ever reaches the SVG, because GitHub loads none.
 
-**The Field Key Rule.** Condensed capitals are field keys: they name the value in a ruled cell (Role, Based in, Revised, a schedule column, a zone, a drawing-box title, an axis). They never sit above a section heading, and no heading has one.
+**The Three Weights Rule.** 800 for names, plates and the button; 600 for the role and one-word stops; 400 for everything explanatory. Muted is always 400. Nothing is italic, uppercase or letter-spaced wide; only the three largest sizes are tightened.
 
 ## Layout
 
-The sheet is 1200 units wide. The border sits 30 units in from each side; that outer gutter holds the zone letters (A to J, skipping I) and, at the head and foot of the sheet, the column numbers 1 to 8. Content runs from 70 to 1130. The module is 150 units, an eighth of the sheet: the title block ends at 600, the link cells are 300 wide, repository cells 600, the stack spans 150 to 750, and the title block's inner divider sits at 300. Schedules share three text origins: 70, 324 and 924.
+The wide sheet is 1200 units across with a 56-unit left margin. The name sits top left; the control line runs down a column at x 720 with six stations every 112 units, labels 34 units to its right. The homelab line crosses at y 900 with station names alternating above and below the line so neighbours never collide; the observability line drops from Docker and runs back left; the public line leaves its last stop and snakes through three rows of two repository stations, 150 units per row. The Toolbox closes the sheet as the map key: plate on the left, items from x 250 in a column 880 units wide, 54 units between rows.
 
-The README is a stack of SVG slices with no space between them. Full-width slices are 1200 units and placed at 100% width; the four link cells are 300 units at 25%; the six repository cells are 600 units at 50%, two to a row. Every image is top-aligned and the markup has no whitespace between images, which is what keeps the border continuous. Each full-width section opens with a hairline zone tick and its letter in the gutter, sets its heading at a 106-unit baseline, and leaves 64 units below its last line. Schedule rows are 40 units from rule to first baseline and 24 to 26 from last baseline to the next rule. Numbered notes step 38 units.
+The narrow sheet is 600 units across with a 26-unit margin and runs the same network top to bottom: control stations every 104 units, the control line jogging 26 units aside so the homelab line can share its column, observability as a second column at x 340, repository rows 190 units tall, and Toolbox plates stacked above their items.
 
-There are no narrow-viewport variants. The sheet is one fixed drawing that scales down with GitHub's column, so on a phone it is a reduced copy of the desktop sheet and body lettering falls well below a comfortable reading size. This is an open limit of the build, not a rule: a future pass should draw narrow slices rather than treat the reduction as intended.
+Slices are cut at fixed heights and stacked by `README.md` with `align="top"` and percentage widths (100, 40 + 60, 50 + 50), so no gap opens between them. The same slice names serve both sheets; a `picture` element chooses among four files.
 
-### Named Rules
-**The Module Rule.** Every vertical line sits on a multiple of 150 units (the 1200-unit sheet divided by 8). Text never sits on a line: it starts 24 units inside one, at 324 and 924, or at the 70-unit content edge.
+**The Two Sheets Rule.** There are two drawings, not one scaled drawing: 1200 units wide with the control line down the right and the other lines running across, and 600 units wide with the same network run top to bottom. Type on the narrow sheet stays within a few units of the wide sheet because the narrow sheet is shown at roughly half the scale.
 
-**The Continuous Border Rule.** Slices stack with no gap, so the 3-unit border runs unbroken down both sides from the title block to the closing line. Any new slice draws its own length of border and its own zone tick, or the sheet breaks.
+**The Wide First Rule.** Each picture lists its two wide sources (min-width 601px, dark then light) before its two narrow ones. GitHub rewrites prefers-color-scheme sources for visitors who force a theme and drops the width condition, so the first source wins; this order makes that fallback the wide sheet.
+
+Known limit: a visitor who forces a GitHub theme while on a phone gets the wide sheet scaled down, because the rewritten sources no longer carry a width condition. It stays legible only by zooming; there is no fix available inside GitHub's sanitizer.
 
 ## Elevation & Depth
 
-The system is flat. There are no shadows, no tonal layers and no overlapping surfaces; the only thing ever drawn over another is the red outline of the person layer, drawn last so it sits on the shared edge of the layer below.
-
-### Named Rules
-**The Ink Only Rule.** There is no depth on the sheet: no shadow, no tint, no overlap, no blur. Importance is a heavier line or a heavier letter, and nothing else.
+**The Flat Sheet Rule.** No shadows, gradients, glows, panels, cards or motion. Depth is drawing order only: lines first, stations on top of them, lettering last.
 
 ## Shapes
 
-Everything is a straight line or a square-cornered rectangle with no fill and no radius. Cells are made by ruling, not by boxing: neighbours share one edge, and the outer edge is the sheet border. Line ends are square. Arrowheads are small filled triangles (8 to 9 units long, 0.84 as wide); leader lines start with a 3.2-unit filled dot on the object and run as a hairline to the note. Dashes are short and even (6 on, 5 off for an outline; 4 on, 3 off for an underline). The private swatch is an 18-unit square crossed by 45-degree hairlines every 6 units.
+Everything is a circle, a capsule or a round-capped stroke. Lines are 14 units thick. Stations are ink discs (radius 9, radius 10 on the public line). Plates and the button are full capsules (radius half their height). The only outlined shape is the Code plate: a 2-unit ink stroke with no fill. On the narrow sheet the AI agents interchange stretches into an ink capsule (60 by 34) spanning the control and homelab lines where they run side by side.
 
-### Named Rules
-**The Three Weights Rule.** A line is a border (3), a drawn object (1.75) or a leader or rule (1). Table and schedule rows are separated by hairlines in the rule grey and closed, top and bottom, by an object-weight line in ink.
+**The Round Cap Rule.** Every stroke end is round and every bend is a quadratic corner of 44 units (30 to 36 on the narrow sheet), clamped to half the shorter leg. There are no square caps, mitred corners or diagonal runs other than the one jog where the narrow control line steps aside.
 
-**The Marks Mean Something Rule.** Hatching means a private repository. A dashed line means still learning. A diagonal arrow with a corner means the link leaves the sheet; a down arrow means it jumps down the sheet. No mark is used for anything else, and no other marks exist.
+**The Dotted Run Rule.** A dotted run (dash 2, gap 22, round caps, the line's own colour and weight) means still learning. It is the only broken line on the sheet and is never used as decoration or as a divider.
 
 ## Components
 
-### Title block
-The ruled block at the head of the sheet, from the border to the 600 line. The name in Display, then ruled fields below it: each field is a Key over a Label value (Role; Based in and Revised side by side, divided at 300). Object-weight ink rules between fields. The lead paragraph sits to its right, 44 units inside the 600 line.
+### LinkedIn button
+The one call to action, drawn rather than coded.
+- **Shape:** full capsule, 62 units high (56 narrow).
+- **Colour:** public yellow fill, plate black lettering at 24 extra-bold (20 narrow), followed by a drawn up-right arrow in a 2.6-unit plate black stroke.
+- **States:** none of its own. It is an image inside a link; GitHub supplies the focus ring.
 
-### Link cells
-A ruled row of four cells, 300 by 92, that closes the title block. Each holds a Key (the zone it jumps to, or "Contact") and a Label. Cells that jump down the sheet carry a hairline down arrow at the right; the contact cell is red and carries the out-arrow after its label. The whole cell is the link. There are no hover or focus states: GitHub strips CSS and the cells are images.
+### Line name plates
+- **Style:** capsule 36 high in the line's colour, 19-unit extra-bold lettering, 17 units of padding each side. White lettering on red, blue and green in the light theme, ink on yellow; plate black on all four in the dark theme.
+- **Outline variant:** ink 2-unit stroke, no fill, ink lettering. Used for Toolbox rows that belong to no line (Code).
+- **Use:** once where a line starts, with an optional muted note 14 units to its right, and again as row labels in the Toolbox.
 
-### Stack layers
-The section drawing: five layers, 600 by 84, sharing edges, with the label 26 units in at 28 units semibold. Each layer has a leader dot on its right edge, a hairline leader and a two-line note in Body small. The top layer is the person: red label, 3-unit red outline. Private projects carry the hatched swatch at the right of their layer. Two hairline arrows to the left, lettered vertically in Key, give the direction of work and of evidence.
+### Stations
+- **Stop:** ink disc on the line, name beside or centred on it in extra-bold, an optional one-line description in muted.
+- **Interchange:** ink disc of radius 17 with a 7.5 dot in the colour of the line being joined. A line that hands over to another ends in an interchange instead of a stop.
+- **Repository station:** radius 10 on the yellow line; name and a two-line description hang below it; the whole slice is the link.
 
-### Schedules
-The tables (projects, background, toolbox). An object-weight ink line opens the schedule; column Keys sit under it where columns need naming, followed by a hairline; rows are separated by hairlines in Hairline Grey; an object-weight ink line closes it. First column is a Label at 70, second column starts at 324, third at 924. Lists inside a row are comma-separated words, wrapping within the column.
-
-### Repository cells
-A two-column ruled grid of 600 by 222 cells, each a link to its repository. Name in Title 54 units down, slug in Caption below it, description in Body small from 124, all 28 units inside the cell edge. The out-arrow sits in the top right corner.
-
-### Drawing boxes
-The homelab diagram's vocabulary. A box is an object-weight rectangle with a Label name and a Caption sublabel, 18 units in. A containing box titles itself with an ink Key in its top left. A dashed outline (1.5, 6 on 5 off) means not yet in place. Connections are object-weight lines with arrowheads; a secondary feed is a hairline.
-
-### Numbered notes
-The general-notes block: a Key Grey semibold numeral at the content edge, text 36 units in, an optional semibold lead phrase, 38-unit steps.
-
-### Marks
-The hatched swatch (private), the dashed line (still learning), the out-arrow (leaves the sheet), the down arrow (jumps down the sheet), the leader dot. Each is explained once on the sheet in a Caption where it first appears.
+### Toolbox key
+- A headline, then one row per plate with its item list in body type. The plate column ties each list back to a line colour.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** draw on a 1200-unit sheet with the border 30 units in and content between 70 and 1130; place every vertical on a multiple of 150.
-- **Do** start text columns at 70, 324 and 924 so every schedule on the sheet shares the same origins.
-- **Do** ship every slice twice, in the light and the dark ink set, with no background, and select them with a picture element and prefers-color-scheme.
-- **Do** keep to three line weights (3, 1.75, 1) and close every schedule with an object-weight ink line.
-- **Do** outline all lettering from the Sofia Sans files in tools/fonts and put the full wording of every slice in its alt text, since the drawing itself is not readable text.
-- **Do** give each new full-width section its next zone letter (the sequence skips I) and 64 units of space below its last line.
-- **Do** make a link by making the whole ruled cell or slice the link, and mark where it goes with a down arrow (on this sheet) or the diagonal out-arrow (off it).
+- **Do** change tokens only in `tools/render.py` (the `PAL` palettes, `WEIGHT`, and the geometry in `wide()` and `narrow()`), then run `uv run tools/render.py`; it rewrites every slice in `assets/` and `README.md` together.
+- **Do** draw every line at 14 units with round caps, and put an ink station dot (radius 9; radius 10 on the public line) wherever the line has something to say.
+- **Do** mark a meeting of two lines with an interchange: an ink disc of radius 17 with a 7.5 dot in the colour of the line being joined.
+- **Do** name each line once with a plate in its own colour (36 high, fully rounded, 19-unit extra-bold lettering, 17 units of side padding), with any note beside it in muted at 19.
+- **Do** keep both themes and both widths in step: every slice ships as wide and narrow, dark and light, cut from the same canvas.
+- **Do** cut a slice wherever something must be a link, and give every picture alt text that carries the facts drawn in it.
+- **Do** say what is true at the size it is true: the homelab line carries the note "areas of practice, not a live topology" and the control line "private, in development".
 
 ### Don't:
-- **Don't** add glows, gradients, shadows, a fake "live" terminal, number tiles, a ticker or any motion; the owner removed these by name.
-- **Don't** set tools, tags or skills as chips or badges; they are comma-separated words on a schedule row.
-- **Don't** put icons in cells or beside headings. The only marks are the arrows, the leader dot, the hatched swatch and the dashed line, each with its one meaning.
-- **Don't** fill a shape to make a panel or a card. Fill belongs to lettering, arrowheads and leader dots only.
-- **Don't** use red for emphasis, state or decoration, and don't introduce a second accent.
-- **Don't** round a corner or separate cells with gaps; neighbouring cells share one ruled edge.
-- **Don't** give the sheet its own background or rely on one; it must read on both of GitHub's grounds.
+- **Don't** give a slice a background, a frame or a panel; the ground belongs to GitHub.
+- **Don't** add a fifth line colour, tint a colour, or use a line colour for lettering on the ground.
+- **Don't** add shadows, gradients, glows or animation to any slice.
+- **Don't** use a dotted line for anything other than a still-learning run.
+- **Don't** add a second filled button or a second way to reach him; one LinkedIn button, once.
+- **Don't** put live text, a font-family or an external reference inside an SVG; GitHub will not load it.
+- **Don't** reorder the picture sources so a narrow source comes first; forced-theme visitors on desktop would get the phone sheet.
+- **Don't** bring back the rejected decoration (glows, a fake live terminal, number tiles, icons in cards, chips, a ticker) or slogan copy.
