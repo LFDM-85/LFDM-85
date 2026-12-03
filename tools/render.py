@@ -34,15 +34,6 @@ G = 30            # gutter outside the border, holds the zone marks
 X0, X1 = 70, 1130  # content edges
 CW = X1 - X0
 COL2, COL3 = 324, 924  # shared text origins, 24 in from the 300 and 900 zone ticks
-NARROW, SUF, KEY = False, "", 15
-
-
-def layout(narrow):
-    """Switches between the 1200-unit sheet and the 600-unit one drawn for phones."""
-    global W, G, X0, X1, CW, COL2, NARROW, SUF, KEY
-    NARROW = narrow
-    W, G, X0, X1, COL2, SUF, KEY = (600, 18, 40, 560, 320, "-narrow", 17) if narrow else (1200, 30, 70, 1130, 324, "", 15)
-    CW = X1 - X0
 BORDER, OBJ, HAIR = 3, 1.75, 1  # line weights: sheet border, drawn objects, leaders and rules
 BODY, LH = 23, 34
 SMALL, SLH = 20, 29
@@ -108,8 +99,8 @@ def balanced(txt, size, maxw, key="r"):
 
 
 class Slice:
-    def __init__(self, mode, w=None, left=True, right=True):
-        self.p, self.w, self.left, self.right = PAL[mode], w or W, left, right
+    def __init__(self, mode, w=W, left=True, right=True):
+        self.p, self.w, self.left, self.right = PAL[mode], w, left, right
         self.defs, self.out = {}, []
 
     # ---- lettering
@@ -144,8 +135,7 @@ class Slice:
             self.text(ln, x, y + i * lh, size, f, fill)
         return y + (len(lines) - 1) * lh
 
-    def key(self, txt, x, y, fill="mut", anchor="start", rot=None, size=None):
-        size = size or KEY
+    def key(self, txt, x, y, fill="mut", anchor="start", rot=None, size=15):
         return self.text(txt.upper(), x, y, size, "c", fill, anchor, track=0.07, rot=rot)
 
     # ---- linework
@@ -174,14 +164,6 @@ class Slice:
 
     def notes(self, items, y, lh=38):
         """A numbered general-notes block; items are (lead, text) with lead set in semibold. Returns the last baseline."""
-        if NARROW:                               # lead on its own line, text wrapped under it
-            for i, (lead, txt) in enumerate(items):
-                self.text(str(i + 1), X0, y, 22, "sb", "mut")
-                if lead:
-                    self.text(lead, X0 + 34, y, 22, "sb")
-                    y += 31
-                y = self.para(txt, X0 + 34, y, CW - 34, 21, 30) + 42
-            return y - 42
         for i, (lead, txt) in enumerate(items):
             self.text(str(i + 1), X0, y + i * lh, 22, "sb", "mut")
             x = X0 + 36
@@ -200,15 +182,14 @@ class Slice:
             self.key(letter, gx, y, anchor="middle", size=16)
 
     def columns(self, y_text, y0, y1):
-        step = 150                               # the sheet module: every vertical sits on one of these
-        for i in range(W // step):
+        step = W / 8                             # the sheet module: every vertical sits on one of these
+        for i in range(8):
             if i:
                 self.line(i * step, y0, i * step, y1, HAIR, "rule")
             self.key(str(i + 1), (i + .5) * step, y_text, anchor="middle", size=16)
 
     def heading(self, title, sub=None, y=76, maxw=800):
-        maxw = min(maxw, CW)
-        self.text(title, X0, y + 30, 36 if NARROW else 40, "xb", track=-0.012)
+        self.text(title, X0, y + 30, 40, "xb", track=-0.012)
         y += 30
         if sub:
             y = self.para(sub, X0, y + 46, maxw)
@@ -227,7 +208,7 @@ class Slice:
         defs = "".join(f'<path id="{i}" d="{d}"/>' for i, d in self.defs.items() if d)
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {h:g}" width="{self.w}" height="{h:g}" fill="none">'
                f'<defs>{defs}</defs>{"".join(self.out)}</svg>\n')
-        (OUT / f"{name}{SUF}-{mode}.svg").write_text(svg)
+        (OUT / f"{name}-{mode}.svg").write_text(svg)
 
 
 # ------------------------------------------------------------------ content
@@ -286,24 +267,7 @@ REVISED = "December 2026"
 def title(mode):
     s = Slice(mode)
     top = G
-    s.columns(G - 9 if not NARROW else 13, 0, G)
-    role = "Systems administrator, moving into DevOps and AI-assisted operations"
-    if NARROW:
-        s.text("Luís Melo", X0, top + 104, 88, "xb", track=-0.02)
-        s.line(G, top + 138, W - G, top + 138)
-        s.key("Role", X0, top + 168)
-        s.para(role, X0, top + 198, CW, 22, 28, "sb")
-        s.line(G, top + 250, W - G, top + 250)
-        s.key("Based in", X0, top + 280)
-        s.text("Aveiro, Portugal", X0, top + 309, 22, "sb")
-        s.line(300, top + 250, 300, top + 332)
-        s.key("Revised", COL2, top + 280)
-        s.text(REVISED, COL2, top + 309, 22, "sb")
-        s.line(G, top + 332, W - G, top + 332)
-        end = s.para(LEAD, X0, top + 388, CW, 24, 36)
-        s.zone("A", 60 + top)
-        s.save("title", mode, end + 48, top=top)
-        return
+    s.columns(21, 0, G)
     bx = 600                                   # right edge of the title block, on the centre tick
     s.text("Luís Melo", X0, top + 112, 96, "xb", track=-0.02)
     s.line(G, top + 150, bx, top + 150)
@@ -334,14 +298,11 @@ def nav(mode, i):
     s.line(x0, h - 1, x1, h - 1)
     if not last:
         s.line(w - OBJ / 2, 1, w - OBJ / 2, h - 1)
-    pad = 14 if NARROW else 24
-    tx = (G + pad if NARROW else X0) if i == 0 else pad
+    tx = X0 if i == 0 else 24
     red = name == "linkedin"
     s.key(k, tx, 36)
-    wd = s.text(label, tx, 66, 20 if NARROW else 23, "sb", "red" if red else "ink")
-    if NARROW:
-        pass                                     # no room for the arrows at this width
-    elif red:
+    wd = s.text(label, tx, 66, 23, "sb", "red" if red else "ink")
+    if red:
         s.out_arrow(tx + wd + 24, 50, "red", 12)
     else:
         ax = x1 - 32                             # a down arrow: this cell jumps down the sheet
@@ -355,28 +316,6 @@ def building(mode):
     y = s.heading("What I’m building", "A control plane for AI coding agents, run the way production infrastructure is run: "
                   "work queues, limits, permissions, logs and review.")
     dy = y + 56
-    if NARROW:                                  # each layer carries its own note; no room for leaders
-        ly, first_h = dy, 0
-        for i, (label, note, private) in enumerate(STACK):
-            lines = balanced(note, SMALL, CW - 44)
-            lh = 74 + (len(lines) - 1) * 26 + 24
-            if i == 0:
-                first_h = lh
-            else:
-                s.rect(X0, ly, CW, lh)
-            s.text(label, X0 + 22, ly + 42, 25, "sb", "ink" if i else "red")
-            for j, ln in enumerate(lines):
-                s.text(ln, X0 + 22, ly + 74 + j * 26, SMALL)
-            if private:
-                s.swatch(X1 - 40, ly + 24)
-            ly += lh
-        s.rect(X0, dy, CW, first_h, 3, "red")
-        s.key("Work flows down, evidence flows up", X0, ly + 34)
-        s.swatch(X0, ly + 56)
-        s.text("Hatched: a private repository, listed below.", X0 + 30, ly + 71, 19, "r", "mut")
-        s.zone("B")
-        s.save("building", mode, ly + 71 + 56)
-        return
     sx, sw_, lh = 150, 600, 84                  # the stack spans zones 2 to 5
     nx = sx + sw_ + 56
     for i, (label, note, private) in enumerate(STACK):
@@ -410,31 +349,21 @@ def projects(mode):
     s = Slice(mode)
     y = s.heading("The projects behind it") + 46
     s.swatch(X0, y - 16)
-    s.text("All four are private while in active development.", X0 + 30, y, 21 if NARROW else BODY)
+    s.text("All four are private while in active development.", X0 + 30, y, BODY)
     ty = y + 52
+    cols = (X0, COL2, COL3)
     s.line(X0, ty, X1, ty)
-    if NARROW:
-        ry = ty
-        for i, (name, desc, built) in enumerate(PROJECTS):
-            s.text(name, X0, ry + 40, 23, "sb")
-            end = s.para(desc, X0, ry + 72, CW, SMALL, SLH)
-            s.text(built, X0, end + 32, 19, "r", "mut")
-            ry = end + 56
-            last = i == len(PROJECTS) - 1
-            s.line(X0, ry, X1, ry, OBJ if last else HAIR, "ink" if last else "rule")
-    else:
-        cols = (X0, COL2, COL3)
-        for x, k in zip(cols, ("Project", "What it does", "Built with")):
-            s.key(k, x, ty + 27)
-        s.line(X0, ty + 42, X1, ty + 42, HAIR)
-        ry = ty + 42
-        for i, (name, desc, built) in enumerate(PROJECTS):
-            s.text(name, cols[0], ry + 38, 23, "sb")
-            end = s.para(desc, cols[1], ry + 38, cols[2] - cols[1] - 40, SMALL, SLH)
-            s.text(built, cols[2], ry + 38, 19)
-            ry = end + 26
-            last = i == len(PROJECTS) - 1
-            s.line(X0, ry, X1, ry, OBJ if last else HAIR, "ink" if last else "rule")
+    for x, k in zip(cols, ("Project", "What it does", "Built with")):
+        s.key(k, x, ty + 27)
+    s.line(X0, ty + 42, X1, ty + 42, HAIR)
+    ry = ty + 42
+    for i, (name, desc, built) in enumerate(PROJECTS):
+        s.text(name, cols[0], ry + 38, 23, "sb")
+        end = s.para(desc, cols[1], ry + 38, cols[2] - cols[1] - 40, SMALL, SLH)
+        s.text(built, cols[2], ry + 38, 19)
+        ry = end + 26
+        last = i == len(PROJECTS) - 1
+        s.line(X0, ry, X1, ry, OBJ if last else HAIR, "ink" if last else "rule")
     s.text("Rules all four follow", X0, ry + 72, 24, "sb")
     end = s.notes([(None, r) for r in RULES], ry + 116)
     s.zone("C")
@@ -448,10 +377,7 @@ def background(mode):
     s.line(X0, ry, X1, ry)
     for n, (term, desc) in enumerate(ABOUT):
         s.text(term, X0, ry + 40, 22, "sb")
-        if NARROW:
-            end = s.para(desc, X0, ry + 72, CW, 21, 30)
-        else:
-            end = s.para(desc, COL2, ry + 40, X1 - COL2, 22, 32)
+        end = s.para(desc, COL2, ry + 40, X1 - COL2, 22, 32)
         ry = end + 24
         last = n == len(ABOUT) - 1
         s.line(X0, ry, X1, ry, OBJ if last else HAIR, "ink" if last else "rule")
@@ -466,34 +392,28 @@ def work(mode):
     s.save("work", mode, y + 48)
 
 
+REPO_H = 222
+
+
 def repo(mode, i):
     slug, name, desc = REPOS[i]
     left = i % 2 == 0
     w = W // 2
-    pad = 16 if NARROW else 28
-    tw_ = w - X0 - 2 * pad                       # text measure inside a cell
-    dsz, dlh, dy = (18, 25, 78) if NARROW else (SMALL, SLH, 124)
-    rows = max(len(wrap(d, dsz, tw_ - (0 if NARROW else 10))) for _, _, d in REPOS)
-    h = dy + (rows - 1) * dlh + (30 if NARROW else 40)
     s = Slice(mode, w, left=left, right=not left)
     x0, x1 = (X0, w) if left else (0, w - X0)
     s.line(x0, OBJ / 2, x1, OBJ / 2)
     if i >= len(REPOS) - 2:
-        s.line(x0, h - OBJ / 2, x1, h - OBJ / 2)
-    s.line(X0 if left else w - X0, 0, X0 if left else w - X0, h)
+        s.line(x0, REPO_H - OBJ / 2, x1, REPO_H - OBJ / 2)
+    s.line(X0 if left else w - X0, 0, X0 if left else w - X0, REPO_H)
     if left:
-        s.line(w - OBJ / 2, 0, w - OBJ / 2, h)
-    tx = x0 + pad
-    if NARROW:
-        s.text(name, tx, 46, 21, "xb")
-        for j, ln in enumerate(wrap(desc, dsz, tw_)):
-            s.text(ln, tx, dy + j * dlh, dsz)
-    else:
-        s.text(name, tx, 54, 27, "xb")
-        s.out_arrow(tx + tw_, 34)
-        s.text(f"LFDM-85/{slug}", tx, 82, 17, "r", "mut")
-        s.para(desc, tx, dy, tw_ - 10, dsz, dlh)
-    s.save(f"repo-{slug.lower()}", mode, h)
+        s.line(w - OBJ / 2, 0, w - OBJ / 2, REPO_H)
+    tx = x0 + 28 if left else 28
+    tr = (x1 - 28) if not left else w - 28
+    s.text(name, tx, 54, 27, "xb")
+    s.out_arrow(tr, 34)
+    s.text(f"LFDM-85/{slug}", tx, 82, 17, "r", "mut")
+    s.para(desc, tx, 124, tr - tx - 10, SMALL, SLH)
+    s.save(f"repo-{slug.lower()}", mode, REPO_H)
 
 
 def homelab(mode):
@@ -507,56 +427,34 @@ def homelab(mode):
         s.text(t, x + 18, yy + 36, 21, "sb")
         s.text(sub, x + 18, yy + 62, 17, "r", "mut")
 
-    def host(hx, hy, hw):
-        s.rect(hx, hy, hw, 300, 2.5)
-        s.key("Proxmox VE host", hx + 20, hy + 31, "ink")
-        cw = (hw - 40 - 14) / 2
-        for i, (t, sub) in enumerate((("Linux VMs", "Debian · Ubuntu"), ("LXC", "isolated services"),
-                                      ("Docker", "Compose stacks"), ("AI agents", "same rules apply"))):
-            box(hx + 20 + (i % 2) * (cw + 14), hy + 48 + (i // 2) * 98, cw, 84, t, sub)
-        s.line(hx + 20, hy + 250, hx + hw - 20, hy + 250, HAIR, "rule")
-        s.text("Backups · snapshots · alerting", hx + 20, hy + 279, 18)
-
-    def side(ox, oy, ow):
-        s.rect(ox, oy, ow, 190)
-        s.key("Observability", ox + 18, oy + 31, "ink")
-        for i, t in enumerate(("Prometheus", "Grafana", "Loki · Alloy", "Alertmanager", "Elastic Stack")):
-            s.text(t, ox + 18, oy + 64 + i * 27, SMALL)
-        s.rect(ox, oy + 208, ow, 92, OBJ, "ink", "6 5")
-        s.key("Learning next", ox + 18, oy + 238)
-        s.text("Kubernetes, OpenShift", ox + 18, oy + 270, 19, "sb")
-
-    if NARROW:                                  # the same drawing, read top to bottom
-        cx = W / 2
-
-        def down(y0):
-            s.line(cx, y0, cx, y0 + 28, HAIR)
-            s.head(cx, y0 + 36, 90, s=8)
-            return y0 + 36
-
-        box(X0, dy, CW, 80, "Internet", "WAN")
-        yy = down(dy + 80)
-        box(X0, yy, CW, 80, "Firewall", "OPNsense · ACLs")
-        yy = down(yy + 80)
-        host(X0, yy, CW)
-        yy = down(yy + 300)
-        side(X0, yy, CW)
-        end = yy + 300 + 40
-    else:
-        my = dy + 150
-        box(X0, my - 42, 136, 84, "Internet", "WAN")
-        box(262, my - 42, 184, 84, "Firewall", "OPNsense · ACLs")
-        for a, b in ((X0 + 136, 262), (446, 506)):
-            s.line(a, my, b - 8, my)
-            s.head(b, my, 0)
-        host(506, dy, 350)
-        s.line(856, dy + 95, 912 - 8, dy + 95, HAIR)   # metrics and logs leave the host
-        s.head(912, dy + 95, 0, s=8)
-        side(912, dy, X1 - 912)
-        end = dy + 340
-    s.text("Areas of practice, not a live topology.", X0, end, 18, "r", "mut")
+    my = dy + 150
+    box(X0, my - 42, 136, 84, "Internet", "WAN")
+    box(262, my - 42, 184, 84, "Firewall", "OPNsense · ACLs")
+    for a, b in ((X0 + 136, 262), (446, 506)):
+        s.line(a, my, b - 8, my)
+        s.head(b, my, 0)
+    hx, hw = 506, 350
+    s.rect(hx, dy, hw, 300, 2.5)
+    s.key("Proxmox VE host", hx + 20, dy + 31, "ink")
+    cw = (hw - 40 - 14) / 2
+    for i, (t, sub) in enumerate((("Linux VMs", "Debian · Ubuntu"), ("LXC", "isolated services"),
+                                  ("Docker", "Compose stacks"), ("AI agents", "same rules apply"))):
+        box(hx + 20 + (i % 2) * (cw + 14), dy + 48 + (i // 2) * 98, cw, 84, t, sub)
+    s.line(hx + 20, dy + 250, hx + hw - 20, dy + 250, HAIR, "rule")
+    s.text("Backups · snapshots · alerting", hx + 20, dy + 279, 18)
+    ox, ow = 912, X1 - 912
+    s.rect(ox, dy, ow, 190)
+    s.key("Observability", ox + 18, dy + 31, "ink")
+    for i, t in enumerate(("Prometheus", "Grafana", "Loki · Alloy", "Alertmanager", "Elastic Stack")):
+        s.text(t, ox + 18, dy + 64 + i * 27, SMALL)
+    s.line(hx + hw, dy + 95, ox - 8, dy + 95, HAIR)       # metrics and logs leave the host
+    s.head(ox, dy + 95, 0, s=8)
+    s.rect(ox, dy + 208, ow, 92, 1.5, "ink", "6 5")
+    s.key("Learning next", ox + 18, dy + 238)
+    s.text("Kubernetes, OpenShift", ox + 18, dy + 270, 19, "sb")
+    s.text("Areas of practice, not a live topology.", X0, dy + 340, 18, "r", "mut")
     s.zone("F")
-    s.save("homelab", mode, end + 64)
+    s.save("homelab", mode, dy + 340 + 64)
 
 
 def toolbox(mode):
@@ -564,10 +462,10 @@ def toolbox(mode):
     y = s.heading("Toolbox", "What I reach for daily. A dashed underline marks what I’m still learning.")
     ry = y + 52
     s.line(X0, ry, X1, ry)
-    ix, sz = (X0 if NARROW else COL2), (21 if NARROW else 22)
+    ix, sz = COL2, 22
     for n, (cat, daily, growing) in enumerate(TOOLBOX):
-        s.text(cat, X0, ry + 40, 22, "sb")
-        x, yy = ix, ry + (72 if NARROW else 40)
+        s.text(cat, X0, ry + 40, sz, "sb")
+        x, yy = ix, ry + 40
         items = [(t, False) for t in daily] + [(t, True) for t in growing]
         for j, (t, grow) in enumerate(items):
             lbl = t + ("," if j < len(items) - 1 else "")
@@ -595,39 +493,22 @@ def process(mode):
 
 def contact(mode):
     s = Slice(mode)
-    q = "Working on platform, DevOps or AI-operations problems?"
-    y = 110
-    if NARROW:
-        for ln in balanced(q, 32, CW, "xb"):
-            s.text(ln, X0, y, 32, "xb", track=-0.012)
-            y += 40
-        y -= 40
-    else:
-        s.text(q, X0, y, 36, "xb", track=-0.012)
-    wd = s.text("Talk to me on LinkedIn", X0, y + 52, 27, "sb", "red")
-    s.line(X0, y + 61, X0 + wd, y + 61, OBJ, "red")
-    s.out_arrow(X0 + wd + 26, y + 34, "red", 13)
-    end = s.para("I’m happy to walk through any of the private projects on a call.", X0, y + 102, CW, BODY)
-    h = end + 64 + G
-    s.columns(h - (9 if not NARROW else 4), h - G, h)
+    s.text("Working on platform, DevOps or AI-operations problems?", X0, 110, 36, "xb", track=-0.012)
+    wd = s.text("Talk to me on LinkedIn", X0, 162, 27, "sb", "red")
+    s.line(X0, 171, X0 + wd, 171, OBJ, "red")
+    s.out_arrow(X0 + wd + 26, 144, "red", 13)
+    s.text("I’m happy to walk through any of the private projects on a call.", X0, 212, BODY)
+    h = 212 + 64 + G
+    s.columns(h - 9, h - G, h)
     s.zone("J")
     s.save("contact", mode, h, bottom=h - G)
 
 
 # ------------------------------------------------------------------- README
 def pic(name, width, alt):
-    """Wide slices from 601px up, narrow ones below, each in both themes.
-
-    The wide sources come first on purpose: for visitors who force a theme, GitHub
-    rewrites every prefers-color-scheme source to always-on or never, which drops
-    the width condition. With this order they fall back to the wide sheet.
-    """
-    a = "./assets/" + name
-    return (f'<picture><source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="{a}-dark.svg"\n'
-            f'/><source media="(min-width: 601px) and (prefers-color-scheme: light)" srcset="{a}-light.svg"\n'
-            f'/><source media="(prefers-color-scheme: dark)" srcset="{a}-narrow-dark.svg"\n'
-            f'/><source media="(prefers-color-scheme: light)" srcset="{a}-narrow-light.svg"\n'
-            f'/><img src="{a}-light.svg" width="{width}" align="top" alt="{alt}"\n/></picture>')
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/{name}-dark.svg"\n'
+            f'/><source media="(prefers-color-scheme: light)" srcset="./assets/{name}-light.svg"\n'
+            f'/><img src="./assets/{name}-light.svg" width="{width}" align="top" alt="{alt}"\n/></picture>')
 
 
 def link(href, inner):
@@ -671,8 +552,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     for old in OUT.glob("*.svg"):
         old.unlink()
-    for narrow, mode in ((n, m) for n in (False, True) for m in PAL):
-        layout(narrow)
+    for mode in PAL:
         title(mode)
         for i in range(len(NAV)):
             nav(mode, i)
